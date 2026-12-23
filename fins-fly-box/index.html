@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fin's Fly Box — Colorado Trout Edition | Flippin Fin Adventures</title>
+  <meta name="description" content="Match the hatch, read the river, pick your rig, and outsmart Colorado trout in Fin's Fly Box by Flippin Fin Adventures." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <button id="btnBrandHome" class="brand-btn" type="button" aria-label="Fin's Fly Box Home">
+        <span id="navFinAvatar" class="brand-avatar" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Fin's Fly Box</strong>
+          <small>Colorado Trout Edition</small>
+        </span>
+      </button>
+
+      <nav class="topbar-nav" aria-label="Game navigation">
+        <button id="navChallenges" class="nav-pill" type="button">Challenges</button>
+        <button id="navFreeFish" class="nav-pill" type="button">Free Fish</button>
+        <button id="navGuide" class="nav-pill" type="button">Log &amp; Guide</button>
+        <button id="btnToggleHints" class="nav-pill toggle-pill active" type="button" aria-pressed="true" title="Toggle Fin's Guide Hints (H)">Hints: ON</button>
+        <button id="btnToggleSound" class="nav-pill toggle-pill active" type="button" aria-pressed="true" title="Toggle Sound (M)">SFX: ON</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- VIEW 1: TITLE / HOME -->
+      <section id="viewTitle" class="view active" aria-labelledby="heroTitle">
+        <div class="hero-card">
+          <div class="hero-visual">
+            <div id="heroFinAvatar" class="hero-fin"></div>
+            <div class="hero-speech">
+              <span class="speech-tag">Fin says:</span>
+              <p>"Think you can fool Colorado trout? Match the hatch, read the current, and let's see if you're smarter than a fish in sunglasses!"</p>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <span class="eyebrow">Flippin Fin Adventures • Interactive Fly-Fishing Game</span>
+            <h1 id="heroTitle">Fin's Fly Box</h1>
+            <p class="hero-lead">
+              Learn how to read mountain creeks, freestone rivers, and crystal-clear tailwaters. Choose the right fly, hook size, leader, tippet, and upstream or downstream approach—then cast, set the hook, and play the line tension to land Colorado trout.
+            </p>
+            <div class="hero-actions">
+              <button id="btnStartChallenges" class="btn btn-primary btn-lg" type="button">Colorado Challenges (8)</button>
+              <button id="btnStartFreeFish" class="btn btn-accent btn-lg" type="button">Free Fish Mode</button>
+              <button id="btnOpenLog" class="btn btn-ghost" type="button">Catch Log &amp; Fly Guide</button>
+            </div>
+            <div id="titleStatsBar" class="hero-stats"></div>
+          </div>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-num">1</span>
+            <h3>Read the Water &amp; Hatch</h3>
+            <p>Check the species, water clarity, time of day, and whether bugs are hatching on top or drifting sub-surface.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">2</span>
+            <h3>Build Your Tactical Rig</h3>
+            <p>Pick your fly pattern, hook size (#6–#22), leader length, tippet (3X–6X), and upstream vs. downstream approach.</p>
+          </article>
+          <article class="how-card">
+            <span class="how-num">3</span>
+            <h3>Cast, Set &amp; Play Tension</h3>
+            <p>Tap, click, or use Arrow/WASD + Space to cast. Time the hook-set on a strike and keep line tension in the green!</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: COLORADO CHALLENGES -->
+      <section id="viewChallenges" class="view" aria-labelledby="challengesHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="challengesHeading">Colorado Challenges</h2>
+            <p>Eight progressive outings from alpine pocket-water Brookies to technical 6X tailwater Browns.</p>
+          </div>
+          <div id="challengeStarTotal" class="star-summary"></div>
+        </div>
+        <div id="challengesGrid" class="challenges-grid"></div>
+      </section>
+
+      <!-- VIEW 3: FREE FISH SETUP -->
+      <section id="viewFreeFish" class="view" aria-labelledby="freeFishHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="freeFishHeading">Free Fish Mode</h2>
+            <p>Pick any Colorado trout species, water type, time of day, and hatch condition to practice freely.</p>
+          </div>
+        </div>
+        <div class="freefish-card">
+          <div class="setup-group">
+            <h3>1. Target Species</h3>
+            <div id="ffSpeciesGrid" class="option-cards species-cards"></div>
+          </div>
+          <div class="setup-group">
+            <h3>2. Water Type</h3>
+            <div id="ffWaterGrid" class="option-cards water-cards"></div>
+          </div>
+          <div class="setup-row-two">
+            <div class="setup-group">
+              <h3>3. Time of Day</h3>
+              <div id="ffTimeGrid" class="chip-grid"></div>
+            </div>
+            <div class="setup-group">
+              <h3>4. Hatch Condition</h3>
+              <div id="ffHatchGrid" class="chip-grid"></div>
+            </div>
+          </div>
+          <div class="setup-footer">
+            <button id="btnLaunchFreeFish" class="btn btn-primary btn-lg" type="button">Hit the Water →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: RIVER PLAY ARENA -->
+      <section id="viewPlay" class="view" aria-label="Fishing River Arena">
+        <!-- Conditions HUD -->
+        <div id="conditionsHud" class="conditions-hud"></div>
+
+        <div class="play-layout">
+          <!-- Left: Stream Canvas + Fin Hint + Active Overlays -->
+          <div class="stream-column">
+            <div id="finHintBar" class="fin-hint-bar">
+              <div id="playFinAvatar" class="fin-mini"></div>
+              <div class="fin-hint-copy">
+                <strong id="finHintTitle">Fin's Guide Tip</strong>
+                <p id="finHintText">Tap or click a zone on the river to cast!</p>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="canvasStage">
+              <canvas id="streamCanvas" aria-label="Interactive top-down Colorado river stream"></canvas>
+
+              <!-- Hook-Set Overlay -->
+              <div id="hookSetOverlay" class="stage-overlay hidden" role="alert">
+                <div class="strike-card">
+                  <div class="strike-badge">FISH ON!</div>
+                  <h3>STRIKE!</h3>
+                  <p>Tap the button or press <kbd>Space</kbd> now!</p>
+                  <div class="timer-track"><div id="hookTimerFill" class="timer-fill"></div></div>
+                  <button id="btnHookSet" class="btn btn-strike" type="button">SET HOOK!</button>
+                </div>
+              </div>
+
+              <!-- Line Tension Fight Overlay -->
+              <div id="fightOverlay" class="fight-overlay hidden" role="region" aria-label="Line Tension Fight">
+                <div class="fight-header">
+                  <span id="fightFishLabel">Fighting Trout…</span>
+                  <span id="fightSurgeAlert" class="surge-pill hidden">⚡ SURGE! EASE OFF!</span>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-label"><span>Landing Progress</span><span id="fightProgressPct">0%</span></div>
+                  <div class="progress-track"><div id="fightProgressFill" class="progress-fill"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-label">
+                    <span>Line Tension (<span id="fightTippetLabel">4X</span>)</span>
+                    <span id="fightTensionStatus">Sweet Spot</span>
+                  </div>
+                  <div class="tension-track">
+                    <div class="tension-zone slack"></div>
+                    <div class="tension-zone sweet"></div>
+                    <div class="tension-zone warn"></div>
+                    <div class="tension-zone danger"></div>
+                    <div id="tensionNeedle" class="tension-needle"></div>
+                  </div>
+                </div>
+                <button id="btnReelHold" class="btn btn-reel" type="button">HOLD TO REEL (or Space)</button>
+              </div>
+            </div>
+
+            <div class="stream-footer">
+              <div class="aim-readout">
+                <span class="aim-dot"></span>
+                <span>Target: <strong id="aimZoneName">Tap stream to aim</strong></span>
+              </div>
+              <button id="btnCastNow" class="btn btn-primary" type="button">Cast to Target</button>
+            </div>
+          </div>
+
+          <!-- Right: Tactical Rig & Fly Box Panel -->
+          <aside class="rig-panel" aria-label="Tactical Fly Rig Controls">
+            <div class="rig-section">
+              <div class="rig-head">
+                <h3>Fly Box</h3>
+                <div class="fly-tabs" role="tablist" aria-label="Filter flies">
+                  <button class="fly-tab active" data-cat="all" type="button">All</button>
+                  <button class="fly-tab" data-cat="dry" type="button">Dries</button>
+                  <button class="fly-tab" data-cat="nymph" type="button">Nymphs</button>
+                  <button class="fly-tab" data-cat="streamer" type="button">Streamers</button>
+                </div>
+              </div>
+              <div id="flyBoxGrid" class="fly-grid"></div>
+            </div>
+
+            <div class="rig-section rig-compact">
+              <div class="rig-row">
+                <label class="rig-label">Hook Size</label>
+                <div id="rigHookGroup" class="seg-group"></div>
+              </div>
+              <div class="rig-row">
+                <label class="rig-label">Leader Length</label>
+                <div id="rigLeaderGroup" class="seg-group"></div>
+              </div>
+              <div class="rig-row">
+                <label class="rig-label">Tippet Thickness</label>
+                <div id="rigTippetGroup" class="seg-group"></div>
+              </div>
+              <div class="rig-row">
+                <label class="rig-label">Approach Direction</label>
+                <div id="rigApproachGroup" class="seg-group seg-two"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 5: CATCH LOG & FLY FIELD GUIDE -->
+      <section id="viewGuide" class="view" aria-labelledby="guideHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="guideHeading">Catch Log &amp; Fly Field Guide</h2>
+            <p>Track your personal-best Colorado trout and study all 10 classic fly patterns.</p>
+          </div>
+          <div class="guide-tabs">
+            <button id="tabCatchLog" class="nav-pill active" type="button">Catch Log</button>
+            <button id="tabFieldGuide" class="nav-pill" type="button">Fly Field Guide</button>
+          </div>
+        </div>
+        <div id="guideLogPanel" class="guide-panel"></div>
+        <div id="guideFlyPanel" class="guide-panel hidden"></div>
+      </section>
+    </main>
+
+    <!-- Post-Cast Educational Breakdown Modal -->
+    <div id="resultModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-card">
+        <div class="result-top">
+          <div id="resultFinAvatar" class="result-fin"></div>
+          <div class="result-headline">
+            <span id="resultBadge" class="result-badge">Result</span>
+            <h2 id="resultTitle">Catch &amp; Release!</h2>
+            <p id="resultFinLine" class="result-quote"></p>
+          </div>
+        </div>
+
+        <div id="resultCatchBanner" class="catch-banner hidden"></div>
+
+        <div class="breakdown-wrap">
+          <div class="breakdown-head">
+            <h3>5-Factor Tactical Breakdown</h3>
+            <span id="resultScorePill" class="score-pill">0 / 100</span>
+          </div>
+          <div id="resultBreakdownList" class="breakdown-list"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnCastAgain" class="btn btn-primary" type="button">Cast Again</button>
+          <button id="btnNextChallenge" class="btn btn-accent hidden" type="button">Next Challenge →</button>
+          <button id="btnBackToModes" class="btn btn-ghost" type="button">All Challenges</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <span>Fin's Fly Box v1.0 • Flippin Fin Adventures</span>
+      <span>Colorado Trout Edition • 100% Client-Side</span>
+    </footer>
+  </div>
+
+  <!-- Data & Modular Scripts (100% local, zero external requests) -->
+  <script src="data/colorado.js"></script>
+  <script src="js/fin.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/streamRenderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
