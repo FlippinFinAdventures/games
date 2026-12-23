@@ -1539,3 +1539,93 @@ button {
 .streamer-howto li { font-size: 0.84rem; line-height: 1.4; color: #e4f3f8; }
 .streamer-howto li b { color: #ffffff; }
 .guide-howto { font-size: 0.8rem; background: #e8f3f6; border-left: 3px solid var(--lake, #1f6f8b); padding: 8px 10px; border-radius: 6px; line-height: 1.4; }
+
+/* Field-guide: fly vs. real bug/baitfish comparison */
+.guide-flies-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.guide-fly-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.guide-fly-head strong { font-size: 1.05rem; }
+.imitate-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 6px;
+}
+.imitate-box {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 8px;
+  border-radius: 12px;
+  border: 1px solid #e4dcc8;
+  background: #fffdf7;
+}
+.imitate-real { background: linear-gradient(180deg, #f4faf8 0%, #eef5f1 100%); border-color: #d3e3dc; }
+.imitate-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7b80;
+}
+.imitate-real .imitate-label { color: #1f6f8b; }
+.imitate-box .fly-slot-lg { width: 100%; max-width: 150px; height: 92px; }
+.imitate-box .fly-slot-lg svg { width: 92%; height: auto; max-height: 84px; }
+.bug-slot {
+  width: 100%;
+  max-width: 150px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bug-slot img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(15, 42, 51, 0.18));
+}
+.imitate-box figcaption {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #2d4148;
+  text-align: center;
+  line-height: 1.25;
+}
+.imitate-arrow {
+  align-self: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #c08a2e;
+  padding: 0 1px;
+}
+.guide-fly-desc { margin: 0; font-size: 0.84rem; color: var(--ink-muted); }
+.imitate-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  background: #f4faf8;
+  border: 1px solid #d3e3dc;
+  border-left: 3px solid #2f8f6b;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.imitate-desc strong { color: #1f6b50; }
+.guide-rig-facts { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.guide-rig-facts span {
+  font-size: 0.74rem;
+  background: #f1ece0;
+  border: 1px solid #e1d8c4;
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: #3b4a4f;
+}
+.guide-fin-tip { font-size: 0.8rem; background: var(--sand); padding: 8px 10px; border-radius: 8px; }
+@media (max-width: 520px) {
+  .guide-flies-grid { grid-template-columns: minmax(0, 1fr); }
+  .imitate-box .fly-slot-lg, .bug-slot { height: 84px; }
+}

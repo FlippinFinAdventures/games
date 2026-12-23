@@ -204,6 +204,9 @@ window.FFB_PACKS.colorado = {
   flies: [
     {
       id: "parachute_adams",
+      imitatesName: "Adult Mayfly",
+      imitatesImg: "assets/bug-mayfly.png",
+      imitatesDesc: "Imitates adult mayfly duns (and general grey/brown hatches) riding upright on the surface film with sail-like wings while their wings dry before takeoff.",
       name: "Parachute Adams",
       category: "dry",
       column: "Surface",
@@ -216,6 +219,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "elk_hair_caddis",
+      imitatesName: "Adult Caddisfly",
+      imitatesImg: "assets/bug-caddisfly.png",
+      imitatesDesc: "Imitates adult caddisflies with their distinctive tent-shaped wings that flutter, skitter, and dive on the surface while laying eggs.",
       name: "Elk Hair Caddis",
       category: "dry",
       column: "Surface",
@@ -228,6 +234,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "bwo",
+      imitatesName: "Adult Mayfly (Baetis)",
+      imitatesImg: "assets/bug-mayfly.png",
+      imitatesDesc: "Imitates small olive Baetis mayflies that hatch in huge numbers on cool, overcast days, drifting helplessly on the surface film.",
       name: "Blue-Winged Olive",
       category: "dry",
       column: "Surface",
@@ -240,6 +249,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "foam_hopper",
+      imitatesName: "Western Grasshopper",
+      imitatesImg: "assets/bug-hopper.png",
+      imitatesDesc: "Imitates terrestrial grasshoppers blown off warm grassy banks in mid-to-late summer, kicking noisily on the surface for opportunistic trout.",
       name: "Foam Hopper",
       category: "dry",
       column: "Surface",
@@ -252,6 +264,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "pheasant_tail",
+      imitatesName: "Mayfly Nymph",
+      imitatesImg: "assets/bug-mayfly-nymph.png",
+      imitatesDesc: "Imitates slender, dark swimming mayfly nymphs that cling to submerged cobbles and drift along the river bottom before hatching.",
       name: "Pheasant Tail Nymph",
       category: "nymph",
       column: "Sub-Surface",
@@ -264,6 +279,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "hares_ear",
+      imitatesName: "Mayfly & Caddis Nymph",
+      imitatesImg: "assets/bug-mayfly-nymph.png",
+      imitatesDesc: "Imitates plump, buggy bottom-dwelling mayfly and caddis nymphs; its fuzzy fur traps tiny air bubbles just like real nymphs getting ready to rise.",
       name: "Hare's Ear Nymph",
       category: "nymph",
       column: "Sub-Surface",
@@ -276,6 +294,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "zebra_midge",
+      imitatesName: "Midge Larva & Pupa",
+      imitatesImg: "assets/bug-midge-larva.png",
+      imitatesDesc: "Imitates tiny segmented midge larvae and rising pupae that hatch year-round—especially in cold tailwaters—with a shiny bead mimicking the trapped gas bubble that lifts them.",
       name: "Zebra Midge",
       category: "nymph",
       column: "Sub-Surface",
@@ -288,6 +309,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "rs2_emerger",
+      imitatesName: "Emerging Mayfly",
+      imitatesImg: "assets/bug-emerger.png",
+      imitatesDesc: "Imitates a vulnerable mayfly trapped halfway out of its nymphal shuck right in the surface film, one of the easiest meals for selective trout.",
       name: "RS2 Emerger",
       category: "nymph",
       column: "Sub-Surface / Film",
@@ -300,6 +324,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "woolly_bugger",
+      imitatesName: "Stream Leech",
+      imitatesImg: "assets/bug-leech.png",
+      imitatesDesc: "Imitates undulating freshwater leeches (as well as large nymphs or baitfish) with its pulsing marabou tail swimming through deep pools and undercut banks.",
       name: "Woolly Bugger",
       category: "streamer",
       column: "Deep / Swung",
@@ -313,6 +340,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "mini_sculpin",
+      imitatesName: "Mottled Sculpin",
+      imitatesImg: "assets/bug-sculpin.png",
+      imitatesDesc: "Imitates bottom-hugging mottled sculpin baitfish with big fan-like pectoral fins that dart from rock to rock—a prime high-calorie meal for big brown trout.",
       name: "Mini Sculpin",
       category: "streamer",
       column: "Deep / Swung",
@@ -326,6 +356,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "slumpbuster",
+      imitatesName: "Leech & Dark Baitfish",
+      imitatesImg: "assets/bug-leech.png",
+      imitatesDesc: "Imitates swimming dark leeches and darting creek baitfish; its heavy conehead dives fast while the pine-squirrel strip ripples lifelike in current.",
       name: "Slumpbuster",
       category: "streamer",
       column: "Deep / Swung",
@@ -339,6 +372,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "zonker",
+      imitatesName: "Stream Minnow / Dace",
+      imitatesImg: "assets/bug-minnow.png",
+      imitatesDesc: "Imitates sleek, silvery river minnows and dace flashing through seams and riffle drop-offs, combining a reflective mylar body with a fluid rabbit-strip wing.",
       name: "Zonker",
       category: "streamer",
       column: "Deep / Swung",
@@ -352,6 +388,9 @@ window.FFB_PACKS.colorado = {
     },
     {
       id: "muddler_minnow",
+      imitatesName: "Mottled Sculpin & Minnow",
+      imitatesImg: "assets/bug-sculpin.png",
+      imitatesDesc: "Imitates big-headed sculpin and darting minnows; its buoyant spun deer-hair head pushes water and creates a lifelike dart-and-pause wobble.",
       name: "Muddler Minnow",
       category: "streamer",
       column: "Deep / Swung",

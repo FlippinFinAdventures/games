@@ -992,14 +992,27 @@
       }
       fliesHtml += '<div class="guide-flies-grid">';
       list.forEach((f) => {
+        const hooks = f.idealHooks.map((h) => "#" + h.replace("-", "–#")).join(", ");
+        const tippets = (f.idealTippets || []).join(", ");
+        const approach = f.idealApproach === "downstream" ? "Downstream swing" : "Upstream dead-drift";
         fliesHtml +=
           '<article class="guide-fly-card" data-fly="' + f.id + '">' +
-            '<div class="guide-fly-top"><span class="fly-slot fly-slot-lg">' + ART.getFlySVG(f.id, 96) + '</span>' +
-              '<div><strong>' + f.name + '</strong><div class="fly-cat-tag">' + f.column + ' • Hooks ' + f.idealHooks.map((h) => "#" + h.replace("-", "–#")).join(", ") + '</div></div>' +
+            '<div class="guide-fly-head"><strong>' + f.name + '</strong>' +
+              '<div class="fly-cat-tag">' + f.column + ' • Hooks ' + hooks + '</div></div>' +
+            '<div class="imitate-compare">' +
+              '<figure class="imitate-box imitate-fly"><span class="imitate-label">The Fly</span>' +
+                '<span class="fly-slot fly-slot-lg">' + ART.getFlySVG(f.id, 110) + '</span>' +
+                '<figcaption>' + f.name + '</figcaption></figure>' +
+              '<span class="imitate-arrow" aria-hidden="true">≈</span>' +
+              '<figure class="imitate-box imitate-real"><span class="imitate-label">What It Imitates</span>' +
+                '<span class="bug-slot"><img src="' + f.imitatesImg + '" alt="' + f.imitatesName + '" decoding="async" draggable="false" /></span>' +
+                '<figcaption>' + f.imitatesName + '</figcaption></figure>' +
             '</div>' +
-            '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted)">' + f.shortDesc + '</p>' +
+            '<p class="guide-fly-desc">' + f.shortDesc + '</p>' +
+            '<div class="imitate-desc"><strong>What It Imitates:</strong> ' + f.imitatesDesc + '</div>' +
+            '<div class="guide-rig-facts"><span><b>Hooks:</b> ' + hooks + '</span><span><b>Tippet:</b> ' + tippets + '</span><span><b>Approach:</b> ' + approach + '</span></div>' +
             (f.howTo ? '<div class="guide-howto"><strong>How to fish it:</strong> ' + f.howTo + '</div>' : '') +
-            '<div style="font-size:0.8rem;background:var(--sand);padding:8px 10px;border-radius:8px">' +
+            '<div class="guide-fin-tip">' +
               '<strong>Fin\'s Tip:</strong> ' + f.finHint +
             '</div>' +
           '</article>';
