@@ -100,6 +100,33 @@
     .game-card h3 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 800; }
     .game-card p { color: var(--ink-soft); margin: 0; }
 
+
+    /* Listed game card: featured layout (preview left, details right) */
+    .game-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 761px) { .game-card.featured .game-card-body { display: grid; grid-template-columns: 1.5fr 1fr; column-gap: 2rem; align-content: start; } .game-card.featured .game-card-body > p:not(.game-badge) { grid-column: 1; } .game-card.featured .game-badge, .game-card.featured h3 { grid-column: 1; } .game-card.featured .game-tags { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: .3rem; } .game-card.featured .game-actions { grid-column: 2; align-self: start; } }
+    .game-card-media { display: block; background: var(--pine-deep); }
+    .game-card-media { display: flex; align-items: center; justify-content: center; }
+    .game-card.featured .game-card-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+    .game-card.featured .game-card-body { padding: 1.8rem 2rem; display: flex; flex-direction: column; }
+    .game-badge {
+      align-self: flex-start; display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--pine); background: #e3efe8; padding: .2rem .6rem; border-radius: 999px; margin: 0 0 .6rem;
+    }
+    .game-card h3 a { color: var(--ink); text-decoration: none; }
+    .game-card h3 a:hover { color: var(--lake); }
+    .game-card.featured h3 { font-size: 1.6rem; }
+    .game-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 1rem 0 1.3rem; }
+    .game-tags li {
+      font-size: .8rem; font-weight: 700; color: var(--pine-deep); background: var(--sky);
+      border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem;
+    }
+    .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; margin-top: auto; }
+    .btn-play { background: var(--pine); color: #fff; }
+    .btn-play:hover { background: #173a2c; }
+    .source-link { font-weight: 700; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; }
+    .more-note { text-align: center; color: var(--ink-soft); margin: 2rem 0 0; }
+
     /* Coming soon */
     .soon {
       display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 1.6rem;
@@ -123,6 +150,8 @@
       .hero { padding: 3.25rem 0 3rem; }
       .section { padding: 3rem 0; }
       .footer-inner { justify-content: center; text-align: center; }
+      .game-card.featured { grid-template-columns: 1fr; border-left-width: 0; border-top-width: 5px; }
+      .game-card.featured .game-card-body { padding: 1.4rem 1.4rem 1.6rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .btn { transition: none; }
@@ -165,27 +194,30 @@
           <h2 id="games-title">Choose a Game</h2>
         </div>
 
-        <!--
-          Game grid. To list a game, add a card like this and link it to the game folder
-          with a relative path, e.g. href="<game-slug>/":
-
-          <article class="game-card">
-            <img src="<game-slug>/assets/preview.png" alt="" loading="lazy">
+        <div class="game-grid" id="game-grid" style="max-width: 880px; margin-inline: auto;">
+          <article class="game-card featured">
+            <a class="game-card-media" href="./fins-fly-box/" aria-label="Play Fin's Fly Box">
+              <img src="./fins-fly-box/assets/preview.png" alt="Fin's Fly Box gameplay: reading the holding water on a Colorado mountain creek and picking an Elk Hair Caddis from the fly box" width="1280" height="720">
+            </a>
             <div class="game-card-body">
-              <h3><a href="<game-slug>/">Game Title</a></h3>
-              <p>One-line description.</p>
+              <p class="game-badge">Colorado Trout Edition</p>
+              <h3><a href="./fins-fly-box/">Fin's Fly Box</a></h3>
+              <p>A browser fly-fishing trainer and game where Fin the Fish coaches you through reading Colorado trout streams and matching the hatch. Pick the right fly or streamer, set your leader, tippet, and approach, then cast, set the hook, and land Brown, Rainbow, Cutthroat, and Brook trout.</p>
+              <ul class="game-tags" aria-label="Game features">
+                <li>13 Flies &amp; Streamers</li>
+                <li>Real Bug Field Guide</li>
+                <li>8 Challenges + Free Fish</li>
+                <li>Desktop &amp; Mobile</li>
+                <li>Browser Play (HTML5)</li>
+              </ul>
+              <div class="game-actions">
+                <a class="btn btn-play" href="./fins-fly-box/">Play Now <span aria-hidden="true">→</span></a>
+                <a class="source-link" href="https://github.com/FlippinFinAdventures/games/tree/main/fins-fly-box" rel="noopener">GitHub / Source <span aria-hidden="true">→</span></a>
+              </div>
             </div>
           </article>
-        -->
-        <div class="game-grid" id="game-grid">
-          <div class="soon">
-            <span class="soon-icon" aria-hidden="true">🎮</span>
-            <div>
-              <h3>New Games <span class="pill">Coming Soon</span></h3>
-              <p>Our first browser games are on the way. Check back soon!</p>
-            </div>
-          </div>
         </div>
+        <p class="more-note">More Flippin Fin games are in the works.</p>
       </div>
     </section>
   </main>

@@ -31,7 +31,7 @@ games/
 
 ## Games
 
-- Coming soon — stay tuned!
+- **[Fin's Fly Box — Colorado Trout Edition](fins-fly-box/)** — A browser fly-fishing trainer and game where Fin the Fish coaches you through reading Colorado trout streams, matching the hatch, picking flies & streamers, and landing Brown, Rainbow, Cutthroat, and Brook trout. Play: https://flippinfinadventures.com/games/fins-fly-box/
 
 ---
 
