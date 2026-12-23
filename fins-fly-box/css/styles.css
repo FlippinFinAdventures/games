@@ -1495,3 +1495,47 @@ button {
 @media (max-width: 520px) {
   .catch-banner { flex-wrap: wrap; }
 }
+
+/* Streamers update: Fly Field Guide category filters + sections */
+.guide-fly-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.guide-filter-pill {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #cfd8d3;
+  background: #ffffff;
+  color: var(--pine-deep, #0f2a33);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.guide-filter-pill:hover { border-color: var(--lake, #1f6f8b); }
+.guide-filter-pill.active { background: var(--pine-deep, #0f2a33); border-color: var(--pine-deep, #0f2a33); color: #ffffff; }
+.pill-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: rgba(31, 111, 139, 0.14); font-size: 0.76rem; font-weight: 800;
+}
+.guide-filter-pill.active .pill-count { background: rgba(255, 255, 255, 0.2); }
+.guide-section-head h3 .pill-count { background: rgba(31, 111, 139, 0.14); color: var(--lake, #1f6f8b); vertical-align: middle; }
+.guide-fly-section { margin: 0 0 22px; }
+.guide-section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e6e0d2; }
+.guide-section-head h3 { margin: 0; font-size: 1.12rem; }
+.guide-section-head p { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
+.streamer-howto {
+  background: linear-gradient(135deg, #0f2a33, #1f6f8b);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 0 12px;
+}
+.streamer-howto strong { display: block; margin-bottom: 6px; font-size: 0.98rem; color: #ffe2a8; }
+.streamer-howto ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 22px; }
+.streamer-howto li { font-size: 0.84rem; line-height: 1.4; color: #e4f3f8; }
+.streamer-howto li b { color: #ffffff; }
+.guide-howto { font-size: 0.8rem; background: #e8f3f6; border-left: 3px solid var(--lake, #1f6f8b); padding: 8px 10px; border-radius: 6px; line-height: 1.4; }

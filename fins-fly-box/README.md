@@ -9,7 +9,7 @@ Match the hatch, read the river, build your tactical fly rig, and outsmart Color
   - **Colorado Challenges (8 Progressive Outings):** Ramp from small-creek pocket-water Brookies up to crystal-clear tailwater Browns on 6X midges, with 1–3 star ratings saved automatically.
   - **Free Fish Mode:** Pick any combination of Colorado trout species, water type, time of day, and hatch condition.
 - **4 Distinct Colorado Trout Species:** Brown Trout, Rainbow Trout, Cutthroat Trout, and Brook Trout—each with realistic stream holding zones, spookiness, and fight behavior.
-- **10 Illustrated Classic Flies:** Dries (Parachute Adams, Elk Hair Caddis, Blue-Winged Olive, Foam Hopper), Nymphs/Emergers (Pheasant Tail, Hare's Ear, Zebra Midge, RS2 Emerger), and Streamers (Woolly Bugger, Mini Sculpin).
+- **13 Illustrated Classic Flies:** Dries (Parachute Adams, Elk Hair Caddis, Blue-Winged Olive, Foam Hopper), Nymphs/Emergers (Pheasant Tail, Hare's Ear, Zebra Midge, RS2 Emerger), and Streamers (Woolly Bugger, Mini Sculpin, Slumpbuster, Zonker, Muddler Minnow).
 - **Tactical Rig & Presentation:** Choose your fly, hook size (`#6–#22`), leader length (`7.5–12 ft`), tippet thickness (`3X–6X`), and **Upstream vs. Downstream** approach.
 - **Fin's Guide Hints & Pro Mode:** Toggle Fin's playful contextual tips on while learning, or switch to Pro Mode for a **+25% score bonus**.
 - **Interactive Cast, Hook-Set & Line Tension Fight:** Works on phones, tablets, and desktops with tap/click or keyboard controls, plus a 5-factor educational breakdown after every cast.

@@ -47,7 +47,7 @@ window.FFB_PACKS.colorado = {
       short: "Sub-Surface",
       surfaceRings: false,
       preferredCategories: ["nymph", "streamer"],
-      idealFlies: ["pheasant_tail", "hares_ear", "zebra_midge", "woolly_bugger", "mini_sculpin"],
+      idealFlies: ["pheasant_tail", "hares_ear", "zebra_midge", "woolly_bugger", "mini_sculpin", "slumpbuster", "zonker", "muddler_minnow"],
       hint: "No bugs on top! Fish are feeding sub-surface—go with nymphs in the drift or swing a streamer."
     },
     mayfly: {
@@ -101,7 +101,7 @@ window.FFB_PACKS.colorado = {
       short: "Baitfish",
       surfaceRings: false,
       preferredCategories: ["streamer"],
-      idealFlies: ["mini_sculpin", "woolly_bugger"],
+      idealFlies: ["mini_sculpin", "woolly_bugger", "slumpbuster", "zonker", "muddler_minnow"],
       hint: "Predatory trout are hunting baitfish near undercut banks and deep runs—strip or swing a streamer!"
     }
   },
@@ -308,6 +308,7 @@ window.FFB_PACKS.colorado = {
       idealTippets: ["3X", "4X"],
       idealApproach: "downstream",
       shortDesc: "Pulsating marabou streamer imitating leeches and minnows—triggers aggressive strikes.",
+      howTo: "Cast across and downstream, then let the current swing it, adding short strips along undercut banks and through deep pools. Use a shorter 7.5 ft leader, heavier 3X–4X tippet, and #6–#8 or #10–#12 hooks.",
       finHint: "Cast across and swing it DOWNSTREAM past undercut banks and pools! Needs beefy 3X–4X tippet and #6–#10 hook."
     },
     {
@@ -320,7 +321,47 @@ window.FFB_PACKS.colorado = {
       idealTippets: ["3X", "4X"],
       idealApproach: "downstream",
       shortDesc: "Weighted baitfish profile built to tempt big predatory Browns out of dark banks.",
+      howTo: "Deadly at dawn and dusk for big Browns. Swing it downstream along undercut banks, or strip it slowly through deep pools so it hops like a fleeing sculpin. Use a shorter 7.5 ft leader, 3X–4X tippet, and #6–#8 or #10–#12 hooks.",
       finHint: "Big Browns can't resist a sculpin darting past their hideout at dawn. Swing it downstream on 3X–4X!"
+    },
+    {
+      id: "slumpbuster",
+      name: "Slumpbuster",
+      category: "streamer",
+      column: "Deep / Swung",
+      matches: ["baitfish", "none"],
+      idealHooks: ["6-8", "10-12"],
+      idealTippets: ["3X", "4X"],
+      idealApproach: "downstream",
+      shortDesc: "Conehead pine-squirrel streamer with a palmered schlappen collar—sinks fast and pulses along undercut banks and deep seams.",
+      howTo: "Swing it downstream across deep seams, then strip it tight along undercut banks and through deep pools. Fish a shorter 7.5 ft leader with heavier 3X–4X tippet on #6–#8 or #10–#12 hooks.",
+      finHint: "Colorado Browns and big Rainbows lose their minds over a Slumpbuster! Swing it downstream past the undercut bank on 3X–4X and hold on, mate!"
+    },
+    {
+      id: "zonker",
+      name: "Zonker",
+      category: "streamer",
+      column: "Deep / Swung",
+      matches: ["baitfish", "none"],
+      idealHooks: ["6-8", "10-12"],
+      idealTippets: ["3X", "4X"],
+      idealApproach: "downstream",
+      shortDesc: "Flashy silver-mylar body under a flowing natural rabbit-strip wing that undulates like a darting minnow.",
+      howTo: "Best in medium freestones and tailwaters at dawn or dusk. Cast across, let it sink, and swing it downstream with short strips through deep pools. Use a 7.5 ft leader, 3X–4X tippet, and #6–#8 or #10–#12 hooks.",
+      finHint: "That rabbit strip wiggles like a panicked minnow! Fish a Zonker at dawn or dusk on freestones and tailwaters, swung downstream on 3X–4X."
+    },
+    {
+      id: "muddler_minnow",
+      name: "Muddler Minnow",
+      category: "streamer",
+      column: "Deep / Swung",
+      matches: ["baitfish", "none"],
+      idealHooks: ["6-8", "10-12"],
+      idealTippets: ["3X", "4X"],
+      idealApproach: "downstream",
+      shortDesc: "Classic pattern with a spun, clipped deer-hair head that pushes water like a sculpin or minnow.",
+      howTo: "Versatile: swing it deep downstream through runs, or strip it in short pulls near rocky banks and undercut edges. Pair with a shorter 7.5 ft leader, 3X–4X tippet, and #6–#8 or #10–#12 hooks.",
+      finHint: "The old faithful Muddler! Its deer-hair head shoves water like a sculpin. Swing it deep or strip it past rocky banks downstream on 3X–4X."
     }
   ],
 

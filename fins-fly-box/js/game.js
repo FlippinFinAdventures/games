@@ -22,6 +22,7 @@
       hatch: "mayfly"
     },
     flyFilter: "all",
+    guideFlyFilter: "all",
     rig: {
       flyId: "parachute_adams",
       hookSize: "14-16",
@@ -158,7 +159,7 @@
     $("titleStatsBar").innerHTML =
       '<span class="hero-stat-pill">★ ' + stars + ' / ' + maxStars + ' Challenge Stars</span>' +
       '<span class="hero-stat-pill">🐟 ' + catches + ' Trout Caught &amp; Released</span>' +
-      '<span class="hero-stat-pill">🪲 10 Classic Colorado Flies</span>';
+      '<span class="hero-stat-pill">🪲 13 Classic Colorado Flies</span>';
   }
 
   function renderChallenges() {
@@ -955,22 +956,64 @@
       '<h3 style="margin:0 0 10px">Recent Catches (' + log.totalCatches + ' Total)</h3>' +
       recentHtml;
 
-    // Panel 2: Fly Field Guide
-    let fliesHtml = '<div class="guide-flies-grid">';
-    pack.flies.forEach((f) => {
-      fliesHtml +=
-        '<article class="guide-fly-card">' +
-          '<div class="guide-fly-top"><span class="fly-slot fly-slot-lg">' + ART.getFlySVG(f.id, 96) + '</span>' +
-            '<div><strong>' + f.name + '</strong><div class="fly-cat-tag">' + f.column + ' • Hooks ' + f.idealHooks.map((h) => "#" + h.replace("-", "–#")).join(", ") + '</div></div>' +
-          '</div>' +
-          '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted)">' + f.shortDesc + '</p>' +
-          '<div style="font-size:0.8rem;background:var(--sand);padding:8px 10px;border-radius:8px">' +
-            '<strong>Fin\'s Tip:</strong> ' + f.finHint +
-          '</div>' +
-        '</article>';
+    // Panel 2: Fly Field Guide (category filters + labeled sections)
+    const GUIDE_CATS = [
+      { key: "all", label: "All", match: () => true },
+      { key: "dry", label: "Dries", match: (f) => f.category === "dry" },
+      { key: "nymph", label: "Nymphs & Emergers", match: (f) => f.category === "nymph" },
+      { key: "streamer", label: "Streamers", match: (f) => f.category === "streamer" }
+    ];
+    const SECTIONS = [
+      { key: "dry", title: "Dry Flies", icon: "🪰", blurb: "Float on the surface. Dead-drift them upstream during a hatch." },
+      { key: "nymph", title: "Nymphs & Emergers", icon: "🐛", blurb: "Drift below the surface or in the film, where trout eat most of their meals." },
+      { key: "streamer", title: "Streamers", icon: "🐟", blurb: "Big baitfish and leech patterns for aggressive, predatory trout." }
+    ];
+    const STREAMER_TIPS = [
+      ["Swing downstream", "Cast across and downstream, then let the current swing the streamer across the run so it swims like a fleeing minnow."],
+      ["Strip the banks & pools", "Add short strips to dart it tight along undercut banks and through deep pools, especially at dawn and dusk."],
+      ["Heavier tippet", "Use 3X–4X tippet so a bulky streamer turns over cleanly and survives a big Brown's strike."],
+      ["Shorter leader", "A 7.5 ft leader helps sink and control a weighted streamer."],
+      ["Bigger hooks", "Tie streamers on #6–#8 or #10–#12 hooks."]
+    ];
+    const count = (c) => pack.flies.filter(c.match).length;
+    let fliesHtml = '<div class="guide-fly-filters" role="tablist" aria-label="Filter fly guide by category">' +
+      GUIDE_CATS.map((c) => '<button type="button" class="guide-filter-pill' + (state.guideFlyFilter === c.key ? " active" : "") +
+        '" data-guide-cat="' + c.key + '" role="tab" aria-selected="' + (state.guideFlyFilter === c.key) + '">' + c.label +
+        ' <span class="pill-count">' + count(c) + '</span></button>').join("") + '</div>';
+    SECTIONS.forEach((sec) => {
+      if (state.guideFlyFilter !== "all" && state.guideFlyFilter !== sec.key) return;
+      const list = pack.flies.filter((f) => f.category === sec.key);
+      if (!list.length) return;
+      fliesHtml += '<section class="guide-fly-section" data-section="' + sec.key + '">' +
+        '<div class="guide-section-head"><h3>' + sec.icon + ' ' + sec.title + ' <span class="pill-count">' + list.length + '</span></h3><p>' + sec.blurb + '</p></div>';
+      if (sec.key === "streamer") {
+        fliesHtml += '<div class="streamer-howto"><strong>How to fish streamers</strong><ul>' +
+          STREAMER_TIPS.map((t) => '<li><b>' + t[0] + ':</b> ' + t[1] + '</li>').join("") + '</ul></div>';
+      }
+      fliesHtml += '<div class="guide-flies-grid">';
+      list.forEach((f) => {
+        fliesHtml +=
+          '<article class="guide-fly-card" data-fly="' + f.id + '">' +
+            '<div class="guide-fly-top"><span class="fly-slot fly-slot-lg">' + ART.getFlySVG(f.id, 96) + '</span>' +
+              '<div><strong>' + f.name + '</strong><div class="fly-cat-tag">' + f.column + ' • Hooks ' + f.idealHooks.map((h) => "#" + h.replace("-", "–#")).join(", ") + '</div></div>' +
+            '</div>' +
+            '<p style="margin:0;font-size:0.84rem;color:var(--ink-muted)">' + f.shortDesc + '</p>' +
+            (f.howTo ? '<div class="guide-howto"><strong>How to fish it:</strong> ' + f.howTo + '</div>' : '') +
+            '<div style="font-size:0.8rem;background:var(--sand);padding:8px 10px;border-radius:8px">' +
+              '<strong>Fin\'s Tip:</strong> ' + f.finHint +
+            '</div>' +
+          '</article>';
+      });
+      fliesHtml += '</div></section>';
     });
-    fliesHtml += '</div>';
     $("guideFlyPanel").innerHTML = fliesHtml;
+    $("guideFlyPanel").querySelectorAll(".guide-filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        AUDIO.uiClick();
+        state.guideFlyFilter = btn.dataset.guideCat;
+        renderGuideAndLog();
+      });
+    });
   }
 
   window.FFB_GAME = { state, performCast, succeedHookSet, startChallenge, startFreeFish, showView };

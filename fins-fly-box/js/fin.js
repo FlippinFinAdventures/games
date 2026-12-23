@@ -1,6 +1,6 @@
 /* Fin's Fly Box — Art module
  * Real Fin the Fish portrait (cropped from the "Meet Fin The Fish" video) with SVG fallback,
- * detailed hand-tied fly illustrations (10 classics), and authentic Colorado trout species art.
+ * detailed hand-tied fly illustrations (13 classics), and authentic Colorado trout species art.
  */
 window.FFB_ART = (function () {
   /* ---------------- Fin the Fish ---------------- */
@@ -291,6 +291,95 @@ window.FFB_ART = (function () {
       // eyes
       s += '<circle cx="41" cy="44" r="3.2" fill="#f2cf4a" stroke="#2a2210" stroke-width="0.8"/><circle cx="41.3" cy="44" r="1.6" fill="#111"/>';
       s += '<circle cx="41" cy="56" r="3.2" fill="#f2cf4a" stroke="#2a2210" stroke-width="0.8"/><circle cx="41.3" cy="56" r="1.6" fill="#111"/>';
+      return s;
+    },
+    slumpbuster: function (u) {
+      var s = hook(u);
+      // pine-squirrel tail sweeping back past the bend
+      for (var i = 0; i < 14; i++) {
+        var a = -34 + i * 5.2, r = a * Math.PI / 180;
+        var len = 30 + ((i * 7) % 9);
+        var ex = 92 + Math.cos(r) * len, ey = 50 + Math.sin(r) * len;
+        s += '<path d="M92 50 Q' + (104).toFixed(1) + ' ' + (50 + Math.sin(r) * len * 0.45 + (i % 2 ? 2.5 : -2.5)).toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" stroke="' + (i % 3 === 0 ? '#3a2a1c' : i % 3 === 1 ? '#6b4a2c' : '#8a6844') + '" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.92"/>';
+      }
+      // flashabou strands mixed into the tail
+      s += fibers(93, 50, [-14, -2, 10], 34, '#d94b3a', 0.8, 1.2);
+      s += fibers(93, 50, [-8, 5], 32, '#f2c14e', 0.7, 1.2);
+      // brass cone head
+      s += '<defs><linearGradient id="cn' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="0.45" stop-color="#d9a441"/><stop offset="1" stop-color="#7a5314"/></linearGradient></defs>';
+      s += '<path d="M30 50 L45 42.5 L45 57.5 Z" fill="url(#cn' + u + ')" stroke="#5a3c0c" stroke-width="0.9" stroke-linejoin="round"/>';
+      s += '<path d="M34 49.5 L43 45" stroke="#fff6d0" stroke-width="1" stroke-linecap="round" opacity="0.85"/>';
+      // dubbed olive-brown body
+      s += bodyGrad(u, '#8a7a3e', '#5f5a2a', '#34341a');
+      s += '<path d="M45 50 Q52 42.5 70 42.5 Q90 43 96 50 Q90 57.5 70 57.5 Q52 57.5 45 50 Z" fill="url(#bg' + u + ')" stroke="#26260f" stroke-width="0.8"/>';
+      s += dubbingFuzz(48, 94, 50, 6.5, '#7d7240', 22, 0.3);
+      s += ribbing(50, 94, 50, 6.5, '#e2c25a', 8, 1.2);
+      // palmered schlappen collar behind the cone
+      s += fibers(50, 50, radial(24, 5), 15, '#4a3320', 1.2, 2.2);
+      s += fibers(50, 50, radial(12, 18), 11, '#7a5632', 1.0, 2.0);
+      s += '<ellipse cx="48" cy="50" rx="2.6" ry="5" fill="#2e2114"/>';
+      return s;
+    },
+    zonker: function (u) {
+      var s = hook(u);
+      // rabbit-strip tail extending beyond the bend
+      s += '<path d="M92 52 Q110 50 128 56 Q124 62 112 61 Q100 60 92 57 Z" fill="#b9a58a" stroke="#6e5a40" stroke-width="0.8" stroke-linejoin="round"/>';
+      s += '<path d="M96 56 Q110 55 124 58" stroke="#efe6d6" stroke-width="1.4" fill="none" opacity="0.8"/>';
+      // beadhead
+      s += bead(u, 38, 50, 6.2, 'silver');
+      // silver mylar tinsel body with ribbing
+      s += '<defs><linearGradient id="my' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#d6e0e6"/><stop offset="0.6" stop-color="#9fadb6"/><stop offset="1" stop-color="#5f6d76"/></linearGradient></defs>';
+      s += '<path d="M44 50 Q50 43 70 43 Q92 43.5 97 50 Q92 57 70 57 Q50 57 44 50 Z" fill="url(#my' + u + ')" stroke="#4d5961" stroke-width="0.8"/>';
+      // mylar segment lines
+      for (var i = 0; i < 10; i++) {
+        var x = 48 + i * 4.8;
+        s += '<path d="M' + x + ' 44.2 L' + (x + 1.5) + ' 56" stroke="' + (i % 2 ? '#7f8d96' : '#ffffff') + '" stroke-width="0.9" opacity="0.8"/>';
+      }
+      s += '<path d="M48 46.5 Q70 45 94 47" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.9"/>';
+      // rabbit strip wing laid over the back, flowing past the tail
+      s += '<path d="M42 45 Q60 36 84 38 Q106 40 126 46 Q122 51 108 49 Q86 47 66 47 Q52 47.5 42 49 Z" fill="#8d7658" stroke="#4f4030" stroke-width="0.9" stroke-linejoin="round"/>';
+      s += '<path d="M44 45.5 Q64 39 86 40.5 Q108 42.5 124 47" stroke="#c9b596" stroke-width="1.6" fill="none" opacity="0.85"/>';
+      // fur texture on the strip
+      for (var k = 0; k < 16; k++) {
+        var fx = 48 + k * 4.6;
+        s += '<path d="M' + fx + ' ' + (44 - (k < 4 ? 0 : 1)) + ' L' + (fx + 4) + ' ' + (39.5 + k * 0.25) + '" stroke="' + (k % 2 ? '#5e4c36' : '#a8916f') + '" stroke-width="0.8" stroke-linecap="round"/>';
+      }
+      // dark dorsal stripe on rabbit
+      s += '<path d="M46 43.5 Q70 37.5 100 41 Q114 43 125 46.5" stroke="#3b2f22" stroke-width="1.1" fill="none" opacity="0.7"/>';
+      // red throat collar
+      s += '<ellipse cx="45" cy="50" rx="2.4" ry="5.2" fill="#c8322a"/>';
+      s += threadHead(42.5, 50, '#1d1d1d');
+      return s;
+    },
+    muddler_minnow: function (u) {
+      var s = hook(u);
+      // mottled turkey tail
+      s += '<path d="M94 50 Q112 42 126 44 Q122 50 126 56 Q112 58 94 50 Z" fill="#b89a62" stroke="#5e4a26" stroke-width="0.8" stroke-linejoin="round"/>';
+      for (var t = 0; t < 5; t++) s += '<path d="M98 50 L' + (122 - t) + ' ' + (45 + t * 2.6) + '" stroke="#5a4524" stroke-width="0.7" opacity="' + (t % 2 ? 0.8 : 0.5) + '"/>';
+      for (var m = 0; m < 6; m++) s += '<ellipse cx="' + (104 + m * 3.4) + '" cy="' + (48 + (m % 3) * 2.4) + '" rx="1.3" ry="0.9" fill="#4a3a1c" opacity="0.75"/>';
+      // gold tinsel body
+      s += '<defs><linearGradient id="gt' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset="0.45" stop-color="#d8ad3e"/><stop offset="1" stop-color="#8a6516"/></linearGradient></defs>';
+      s += '<path d="M56 50 Q60 45 76 45 Q92 45.5 97 50 Q92 55 76 55 Q60 55 56 50 Z" fill="url(#gt' + u + ')" stroke="#6b4d10" stroke-width="0.8"/>';
+      for (var g = 0; g < 6; g++) s += '<path d="M' + (61 + g * 5.6) + ' 45.6 L' + (62.4 + g * 5.6) + ' 54.4" stroke="#8a6516" stroke-width="0.7" opacity="0.7"/>';
+      // turkey wing slips over the back
+      s += '<path d="M58 46 Q78 38 104 42 Q96 46 80 47.5 Q66 48 58 48.5 Z" fill="#8d7344" stroke="#4e3e1e" stroke-width="0.8" stroke-linejoin="round"/>';
+      s += '<path d="M62 46 L100 43" stroke="#c9ad72" stroke-width="0.7" opacity="0.8"/>';
+      // spun & clipped deer-hair head (large, flared collar)
+      s += '<defs><radialGradient id="dh' + u + '" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#e6cf9c"/><stop offset="0.6" stop-color="#c2a268"/><stop offset="1" stop-color="#8a6c3c"/></radialGradient></defs>';
+      s += fibers(46, 50, radial(40, 3), 19, '#a98a52', 1.0, 0.6);
+      s += fibers(46, 50, radial(28, 9), 16, '#d9bf86', 0.9, 0.6);
+      s += '<path d="M30 50 Q31 38 44 36 Q58 36 59 50 Q58 64 44 64 Q31 62 30 50 Z" fill="url(#dh' + u + ')" stroke="#5e4824" stroke-width="0.9"/>';
+      // clipped hair texture
+      for (var h = 0; h < 14; h++) {
+        var ang = h * 25.7 * Math.PI / 180;
+        var cx0 = 44.5 + Math.cos(ang) * 6, cy0 = 50 + Math.sin(ang) * 6.5;
+        var cx1 = 44.5 + Math.cos(ang) * 12.5, cy1 = 50 + Math.sin(ang) * 13;
+        s += '<path d="M' + cx0.toFixed(1) + ' ' + cy0.toFixed(1) + ' L' + cx1.toFixed(1) + ' ' + cy1.toFixed(1) + '" stroke="' + (h % 2 ? '#7a5e30' : '#efdcae') + '" stroke-width="0.7" opacity="0.7"/>';
+      }
+      s += '<ellipse cx="44" cy="50" rx="6" ry="6.5" fill="none" stroke="#8a6c3c" stroke-width="0.6" opacity="0.6"/>';
+      // painted eyes
+      s += '<circle cx="38" cy="44" r="2.6" fill="#f4f0dc" stroke="#2a2210" stroke-width="0.7"/><circle cx="38.2" cy="44" r="1.3" fill="#111"/>';
+      s += '<circle cx="38" cy="56" r="2.6" fill="#f4f0dc" stroke="#2a2210" stroke-width="0.7"/><circle cx="38.2" cy="56" r="1.3" fill="#111"/>';
       return s;
     }
   };
