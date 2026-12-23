@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games | Flippin Fin Adventures</title>
+  <meta name="description" content="Free browser games from Flippin Fin Adventures. Play right in your browser on desktop or mobile.">
+  <meta name="theme-color" content="#0f2a33">
+  <link rel="canonical" href="https://flippinfinadventures.com/games/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlippinFinAdventures">
+  <meta property="og:title" content="Games | Flippin Fin Adventures">
+  <meta property="og:description" content="Free browser games from Flippin Fin Adventures. Play right in your browser on desktop or mobile.">
+  <meta property="og:url" content="https://flippinfinadventures.com/games/">
+  <meta property="og:image" content="https://flippinfinadventures.com/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@FlippinFinAdv">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <style>
+    /* Matches the FlippinFinAdventures landing page: alpine lake & pine palette */
+    :root {
+      --ink: #10242b;
+      --ink-soft: #3d5560;
+      --pine: #1f4d3a;
+      --pine-deep: #0f2a33;
+      --lake: #1f6f8b;
+      --lake-bright: #2f9cc0;
+      --sky: #e8f1f4;
+      --sand: #f6f3ec;
+      --card: #ffffff;
+      --line: #d9e3e6;
+      --sunset: #e8a24a;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(15, 42, 51, 0.08);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--ink); background: var(--sand);
+      line-height: 1.6; font-size: 17px; min-height: 100vh; display: flex; flex-direction: column;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--lake); }
+    a:focus-visible, .btn:focus-visible { outline: 3px solid var(--sunset); outline-offset: 3px; border-radius: 6px; }
+    .skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(15, 42, 51, 0.92); backdrop-filter: saturate(140%) blur(8px); color: #fff; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .01em; font-size: 1.1rem; }
+    .brand img { border-radius: 50%; }
+    .brand-accent { color: #7fd0ea; }
+    .nav { display: flex; gap: 1.25rem; }
+    .nav a { color: #d6e6ec; text-decoration: none; font-size: .95rem; font-weight: 600; }
+    .nav a:hover { color: #fff; }
+    .nav a[aria-current="page"] { color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, var(--pine-deep) 0%, #143a45 60%, var(--pine) 100%);
+      color: #fff; text-align: center; padding: 4.5rem 0 4rem;
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; color: var(--lake); margin: 0 0 .4rem; }
+    .hero .eyebrow { color: #9fdcf0; }
+    h1 { margin: 0 0 .6rem; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; font-weight: 900; letter-spacing: -.01em; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+    .tagline { margin: 0 auto 1.6rem; max-width: 44rem; font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: #e6f1f5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: 999px;
+      font-weight: 700; text-decoration: none; border: 2px solid transparent;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.6); }
+    .btn-ghost:hover { background: rgba(255,255,255,.22); }
+
+    /* Sections */
+    main { flex: 1; }
+    .section { padding: 4rem 0; }
+    .section-head { text-align: center; margin-bottom: 2rem; }
+    h2 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.2; font-weight: 800; }
+
+    /* Game grid: add a .game-card <article> (or <a>) for each new game */
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .game-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+      border-top: 5px solid var(--lake); color: var(--ink); text-decoration: none;
+    }
+    .game-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .game-card-body { padding: 1.4rem 1.6rem; }
+    .game-card h3 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 800; }
+    .game-card p { color: var(--ink-soft); margin: 0; }
+
+    /* Coming soon */
+    .soon {
+      display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 1.6rem;
+      border: 1px dashed #b9c9cf; border-radius: var(--radius); background: rgba(255,255,255,.6);
+    }
+    .soon-icon { font-size: 2rem; }
+    .soon h3 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+    .soon p { margin: .25rem 0 0; color: var(--ink-soft); }
+    .pill { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--sunset); color: #2a1a05; padding: .2rem .6rem; border-radius: 999px; }
+
+    /* Footer */
+    .site-footer { background: #0a1e25; color: #b9cdd4; font-size: .9rem; padding: 1.4rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-inner p { margin: 0; }
+    .site-footer a { color: #d6e6ec; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .nav a:not([aria-current="page"]) { display: none; }
+      .hero { padding: 3.25rem 0 3rem; }
+      .section { padding: 3rem 0; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://flippinfinadventures.com/" aria-label="FlippinFinAdventures home">
+        <img src="assets/favicon-192.png" alt="" width="36" height="36">
+        <span>FlippinFin<span class="brand-accent">Adventures</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="https://flippinfinadventures.com/">Home</a>
+        <a href="./" aria-current="page">Games</a>
+        <a href="https://github.com/FlippinFinAdventures" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">Play · Fisch Family</p>
+        <h1 id="hero-title">Flippin Fin Adventures — Games</h1>
+        <p class="tagline">Free browser games from the Fisch family. No downloads, no logins — just pick a game and play.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="https://flippinfinadventures.com/">← Back to flippinfinadventures.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Games</p>
+          <h2 id="games-title">Choose a Game</h2>
+        </div>
+
+        <!--
+          Game grid. To list a game, add a card like this and link it to the game folder
+          with a relative path, e.g. href="<game-slug>/":
+
+          <article class="game-card">
+            <img src="<game-slug>/assets/preview.png" alt="" loading="lazy">
+            <div class="game-card-body">
+              <h3><a href="<game-slug>/">Game Title</a></h3>
+              <p>One-line description.</p>
+            </div>
+          </article>
+        -->
+        <div class="game-grid" id="game-grid">
+          <div class="soon">
+            <span class="soon-icon" aria-hidden="true">🎮</span>
+            <div>
+              <h3>New Games <span class="pill">Coming Soon</span></h3>
+              <p>Our first browser games are on the way. Check back soon!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 FlippinFinAdventures · Colorado Front Range</p>
+      <p class="footer-links">
+        <a href="https://flippinfinadventures.com/">flippinfinadventures.com</a> ·
+        <a href="https://github.com/FlippinFinAdventures/games" rel="noopener">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

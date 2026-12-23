@@ -1,0 +1,38 @@
+# 🎣 Flippin Fin Adventures — Games
+
+Browser games from **Flippin Fin Adventures**. Play them at **[flippinfinadventures.com/games/](https://flippinfinadventures.com/games/)**.
+
+This repo is the home for every game. Each game lives in its own folder and is served by GitHub Pages at `https://flippinfinadventures.com/games/<game-slug>/`.
+
+## Folder structure
+
+```
+games/
+  index.html              Games menu (this page: flippinfinadventures.com/games/)
+  README.md
+  LICENSE
+  .nojekyll
+  <game-slug>/
+    index.html            The playable game (relative paths only)
+    README.md             Title, how to play, controls, credits, license
+    LICENSE               "Copyright (c) 2026 Flippin Fin Adventures"
+    CREDITS.md            Only if outside assets are used
+    assets/
+      preview.png         16:9 cover image, metadata stripped
+```
+
+## Guidelines
+
+- **Relative paths only.** Games run from a subfolder, so links to scripts, styles, images, and audio must be relative (no leading `/`).
+- **Runs in the browser.** No installs, no logins.
+- **No trackers, no ads, and no secrets or API keys** in any file.
+- **Works on desktop and mobile.**
+- **Anonymity.** Credit only Flippin Fin Adventures or the Fisch family personas, and commit with the Flippin Fin Adventures noreply identity.
+
+## Games
+
+- Coming soon — stay tuned!
+
+---
+
+© 2026 Flippin Fin Adventures · [flippinfinadventures.com](https://flippinfinadventures.com/)
