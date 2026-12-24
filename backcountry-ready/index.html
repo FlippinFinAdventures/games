@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backcountry Ready — Colorado Fall Survival Trainer | Flippin Fin Adventures</title>
+  <meta name="description" content="Pack your bushcraft kit, read Colorado Fall mountain terrain, build shelter, ignite fire, purify water, administer field first aid, and signal or navigate to rescue." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b362b'/%3E%3Cpath d='M32 12L52 50H12L32 12Z' fill='%23d98a1b'/%3E%3Cpath d='M32 12L40 28L32 24L24 28L32 12Z' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" data-nav="home" aria-label="Backcountry Ready Home">
+        <span class="brand-emblem" aria-hidden="true">▲</span>
+        <span class="brand-text">
+          <strong>Backcountry Ready</strong>
+          <small>Colorado Mountains · Fall</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-pill" data-nav="home">Home</button>
+        <button class="nav-pill" data-nav="challenges">Challenges</button>
+        <button class="nav-pill" data-nav="free">Free Survive</button>
+        <button class="nav-pill" data-nav="manual">Field Manual</button>
+        <button class="nav-pill" data-nav="log">Survival Log</button>
+      </nav>
+
+      <div class="topbar-utils">
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-card hero-photo">
+        <img class="hero-bg" src="assets/scene-colorado-fall.jpg" alt="Colorado Mountains in fall — golden aspens, dark spruce, a clear mountain creek, and snow-dusted peaks" width="1280" height="720" fetchpriority="high" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">Flippin Fin Adventures · Outdoor Skill Trainer</div>
+          <h1>Backcountry Ready</h1>
+          <p class="hero-sub">
+            Pack a tight bushcraft kit, read Colorado Fall mountain terrain, build shelter, ignite fire, purify creek water, handle field first aid, and either signal Search &amp; Rescue or navigate back to the trailhead.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-nav="challenges">Start Challenges</button>
+            <button class="btn btn-secondary btn-lg" data-nav="free">Free Survive</button>
+            <button class="btn btn-ghost btn-lg" data-nav="manual">Open Field Manual</button>
+          </div>
+          <div class="hero-badges">
+            <span class="chip">🏔️ Colorado Mountains — Fall</span>
+            <span class="chip">⏸ Real-Time Clock (Pause Anytime)</span>
+            <span class="chip">🩹 First Aid &amp; Compass Rescue</span>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span>Modular Environment Pack: <strong>Colorado Fall</strong></span>
+          <span class="muted-tag">More packs coming soon</span>
+        </div>
+      </div>
+
+      <div class="pillar-strip">
+        <div class="pillar-card">
+          <div class="pillar-icon" data-pillar-art="shelter"></div>
+          <h3>Site &amp; Shelter</h3>
+          <p>Dodge cold-air creek sinks and overhead widowmakers. Pitch a tarp A-frame, lean-to, or debris hut.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" data-pillar-art="fire"></div>
+          <h3>Fire &amp; Water</h3>
+          <p>Pick dry fatwood tinder, master the spark-and-airflow mini-game, and boil or filter creek water safe.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" data-pillar-art="firstaid"></div>
+          <h3>Food &amp; First Aid</h3>
+          <p>Harvest rosehips, pine-needle tea, or creek trout—and treat hypothermia, cuts, or twisted ankles.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon" data-pillar-art="rescue"></div>
+          <h3>Signal or Self-Rescue</h3>
+          <p>Follow the STOP rule to signal SAR aircraft, or take a true compass bearing back to the trailhead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGES VIEW -->
+    <section id="view-challenges" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Colorado Mountains — Fall · 6 Progressive Scenarios</div>
+          <h2>Survival Challenges</h2>
+          <p>Each scenario tests a real backcountry skill—from beating an October sunset freeze to a 3-tool minimalist night and full 48-hour self-rescue.</p>
+        </div>
+      </div>
+      <div id="challenges-grid" class="challenges-grid"></div>
+    </section>
+
+    <!-- FREE SURVIVE VIEW -->
+    <section id="view-free" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Custom Backcountry Sandbox</div>
+          <h2>Free Survive — Colorado Fall</h2>
+          <p>Choose your starting weather, time of day, and kit size, then practice every bushcraft skill at your own pace.</p>
+        </div>
+      </div>
+      <div class="free-setup-card">
+        <div class="setup-group">
+          <label for="free-weather">Starting Weather</label>
+          <div class="pill-group" id="free-weather-pills">
+            <button class="choice-pill active" data-val="clear">☀️ Crisp &amp; Clear (46°F)</button>
+            <button class="choice-pill" data-val="breezy">🌬️ Gusty Ridge Wind (42°F)</button>
+            <button class="choice-pill" data-val="squall">🌧️ Alpine Rain/Sleet Squall (37°F)</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <label>Starting Time of Day</label>
+          <div class="pill-group" id="free-time-pills">
+            <button class="choice-pill active" data-val="10">Morning · 10:00 AM</button>
+            <button class="choice-pill" data-val="14.5">Afternoon · 2:30 PM</button>
+            <button class="choice-pill" data-val="17">Near Dusk · 5:00 PM</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <label>Kit Tool Limit</label>
+          <div class="pill-group" id="free-limit-pills">
+            <button class="choice-pill" data-val="3">Minimalist (3 Tools)</button>
+            <button class="choice-pill active" data-val="5">Standard Pack (5 Tools)</button>
+            <button class="choice-pill" data-val="7">Full Daypack (7 Tools)</button>
+          </div>
+        </div>
+        <div class="setup-actions">
+          <button id="btn-start-free" class="btn btn-primary btn-lg">Pack Your Kit →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KIT LOADOUT VIEW -->
+    <section id="view-kit" class="view">
+      <div class="kit-header">
+        <div>
+          <div class="eyebrow" id="kit-eyebrow">Pack Your Bushcraft Kit</div>
+          <h2 id="kit-title">Select Your Tools</h2>
+          <p id="kit-brief" class="kit-brief"></p>
+        </div>
+        <div class="kit-summary-box">
+          <div class="kit-counter">
+            <span id="kit-count">0</span> / <span id="kit-limit">5</span> Tools
+          </div>
+          <div class="kit-weight" id="kit-weight">0.0 oz packed</div>
+          <div class="kit-summary-btns">
+            <button id="btn-kit-recommended" class="btn btn-ghost btn-sm">Auto-Pick Recommended</button>
+            <button id="btn-kit-launch" class="btn btn-primary" disabled>Enter the Backcountry →</button>
+          </div>
+        </div>
+      </div>
+      <div id="kit-synergy-bar" class="synergy-bar"></div>
+      <div id="kit-grid" class="kit-grid"></div>
+    </section>
+
+    <!-- LIVE CAMP VIEW -->
+    <section id="view-camp" class="view">
+      <!-- Top Live HUD -->
+      <div class="camp-hud">
+        <div class="hud-left">
+          <div class="hud-scenario" id="hud-scenario">Beat the Sunset Freeze</div>
+          <div class="hud-clock-row">
+            <span class="hud-badge" id="hud-clock">Day 1 · 3:00 PM</span>
+            <span class="hud-badge" id="hud-temp">46°F</span>
+            <span class="hud-badge" id="hud-weather">☀️ Clear</span>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-pause" class="btn btn-amber btn-hud" aria-label="Pause or Resume Clock">⏸ Pause</button>
+          <button id="btn-speed" class="btn btn-hud-dark" title="Toggle simulation speed">1× Speed</button>
+          <button id="btn-camp-manual" class="btn btn-hud-dark">📖 Manual</button>
+          <button id="btn-mike-toggle" class="btn btn-hud-dark" title="Toggle Mike's Field Tips">🧢 Tips: On</button>
+          <button id="btn-quit-run" class="btn btn-hud-danger" title="End Run">✕ Exit</button>
+        </div>
+      </div>
+
+      <!-- Goal & Mike's Field Tip Banner -->
+      <div class="camp-goal-bar">
+        <div class="goal-text"><strong>Goal:</strong> <span id="camp-goal-progress"></span></div>
+        <div id="sar-sweep-pill" class="sar-pill hidden">✈️ SAR AIRCRAFT OVERHEAD — SIGNAL NOW!</div>
+      </div>
+
+      <div id="mike-tip-bar" class="mike-tip-bar">
+        <span class="mike-badge">Mike's Tip</span>
+        <span id="mike-tip-text">Start by clicking a terrain pin on the mountain map to pick your camp spot.</span>
+      </div>
+
+      <!-- Main Camp Grid: Canvas + Right Meters/Deck -->
+      <div class="camp-layout">
+        <div class="camp-stage-col">
+          <div class="canvas-wrap">
+            <canvas id="camp-canvas" width="840" height="470" aria-label="Interactive Colorado Fall camp terrain"></canvas>
+            <div id="site-picker-hint" class="canvas-overlay-hint">
+              📍 Click a terrain pin on the map to choose your camp site
+            </div>
+            <div id="active-camp-strip" class="active-camp-strip hidden" aria-label="Active camp builds"></div>
+          </div>
+
+          <!-- Selected Site Summary Strip -->
+          <div id="site-info-strip" class="site-info-strip"></div>
+
+          <!-- Live Survival Meters -->
+          <div class="meters-grid">
+            <div class="meter-card" data-meter="warmth">
+              <div class="meter-top"><span>🔥 Warmth</span><strong id="val-warmth">78%</strong></div>
+              <div class="meter-track"><div id="bar-warmth" class="meter-fill warmth" style="width:78%"></div></div>
+            </div>
+            <div class="meter-card" data-meter="hydration">
+              <div class="meter-top"><span>💧 Hydration</span><strong id="val-hydration">75%</strong></div>
+              <div class="meter-track"><div id="bar-hydration" class="meter-fill hydration" style="width:75%"></div></div>
+            </div>
+            <div class="meter-card" data-meter="energy">
+              <div class="meter-top"><span>⚡ Energy</span><strong id="val-energy">82%</strong></div>
+              <div class="meter-track"><div id="bar-energy" class="meter-fill energy" style="width:82%"></div></div>
+            </div>
+            <div class="meter-card" data-meter="health">
+              <div class="meter-top"><span>❤️ Health</span><strong id="val-health">100%</strong></div>
+              <div class="meter-track"><div id="bar-health" class="meter-fill health" style="width:100%"></div></div>
+            </div>
+            <div class="meter-card" data-meter="fire">
+              <div class="meter-top"><span>🪵 Fire Fuel</span><strong id="val-fire">Out</strong></div>
+              <div class="meter-track"><div id="bar-fire" class="meter-fill fire" style="width:0%"></div></div>
+            </div>
+            <div class="meter-card" data-meter="rescue">
+              <div class="meter-top"><span>📡 Rescue</span><strong id="val-rescue">0%</strong></div>
+              <div class="meter-track"><div id="bar-rescue" class="meter-fill rescue" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Control Deck -->
+        <aside class="camp-deck-col">
+          <!-- Active First Aid Alert -->
+          <div id="condition-alert" class="condition-alert hidden">
+            <div class="condition-alert-text">
+              <strong>🩹 <span id="condition-title">Medical Condition</span></strong>
+              <p id="condition-symptom"></p>
+            </div>
+            <button id="btn-treat-condition" class="btn btn-danger btn-sm">Treat Now</button>
+          </div>
+
+          <!-- Packed Kit Bar -->
+          <div class="packed-kit-strip">
+            <div class="packed-kit-label">Your Kit</div>
+            <div id="camp-kit-chips" class="packed-kit-chips"></div>
+          </div>
+
+          <!-- 6 Pillar Tabs -->
+          <div class="pillar-tabs" role="tablist">
+            <button class="ptab active" data-tab="shelter">⛺ Shelter</button>
+            <button class="ptab" data-tab="fire">🔥 Fire</button>
+            <button class="ptab" data-tab="water">💧 Water</button>
+            <button class="ptab" data-tab="food">🐟 Food</button>
+            <button class="ptab" data-tab="firstaid">🩹 First Aid</button>
+            <button class="ptab" data-tab="rescue">🧭 Rescue</button>
+          </div>
+
+          <!-- Action Panel -->
+          <div id="pillar-panel" class="pillar-panel"></div>
+
+          <!-- Field Journal / Event Log -->
+          <div class="event-log-box">
+            <div class="event-log-title">Camp Log</div>
+            <ul id="camp-event-log" class="event-log-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FIELD MANUAL VIEW -->
+    <section id="view-manual" class="view">
+      <div class="section-head manual-head">
+        <div>
+          <div class="eyebrow">Environment-Scoped Bushcraft Reference</div>
+          <h2>Backcountry Field Manual</h2>
+          <p>Real outdoor principles scoped to the active environment pack.</p>
+        </div>
+        <div class="env-scope-box">
+          <span class="env-pill active">🏔️ Colorado Mountains — Fall</span>
+          <span class="env-pill coming">More packs soon: Desert · Winter · Coastal</span>
+        </div>
+      </div>
+
+      <div id="manual-return-bar" class="manual-return-bar hidden">
+        <span>⏸ Your live camp clock is paused while reading the Field Manual.</span>
+        <button id="btn-manual-return" class="btn btn-primary btn-sm">← Return to Camp</button>
+      </div>
+
+      <div class="filter-bar" id="manual-filters">
+        <button class="filter-pill active" data-cat="All">All</button>
+        <button class="filter-pill" data-cat="Tools">Tools (12)</button>
+        <button class="filter-pill" data-cat="Shelter">Shelter</button>
+        <button class="filter-pill" data-cat="Fire & Water">Fire &amp; Water</button>
+        <button class="filter-pill" data-cat="Food & First Aid">Food &amp; First Aid</button>
+        <button class="filter-pill" data-cat="Rescue & Nav">Rescue &amp; Nav</button>
+      </div>
+
+      <div id="manual-content" class="manual-grid"></div>
+    </section>
+
+    <!-- SURVIVAL LOG VIEW -->
+    <section id="view-log" class="view">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Local Progress &amp; Badges</div>
+          <h2>Survival Log</h2>
+          <p>Your completed Colorado Fall challenges, earned field badges, and recent backcountry runs.</p>
+        </div>
+        <button id="btn-reset-save" class="btn btn-ghost btn-sm">Reset Progress</button>
+      </div>
+
+      <div id="log-stats" class="log-stats"></div>
+
+      <h3 class="subhead">Field Badges</h3>
+      <div id="log-badges" class="badges-grid"></div>
+
+      <h3 class="subhead">Recent Runs</h3>
+      <div id="log-runs" class="runs-list"></div>
+    </section>
+
+    <!-- DEBRIEF VIEW -->
+    <section id="view-debrief" class="view">
+      <div id="debrief-card" class="debrief-card"></div>
+    </section>
+  </main>
+
+  <!-- MODAL OVERLAY (Fire Mini-Game / First-Aid / Compass Nav) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Backcountry Ready v1 · Flippin Fin Adventures</span>
+    <span>Educational bushcraft &amp; outdoor readiness trainer · Saves locally in your browser</span>
+  </footer>
+
+  <script src="data/colorado-fall.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/terrainRenderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
