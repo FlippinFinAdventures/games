@@ -103,6 +103,7 @@
 
     /* Listed game card: featured layout (preview left, details right) */
     .game-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr; }
+    .game-card.featured + .game-card.featured { margin-top: .75rem; }
     @media (min-width: 761px) { .game-card.featured .game-card-body { display: grid; grid-template-columns: 1.5fr 1fr; column-gap: 2rem; align-content: start; } .game-card.featured .game-card-body > p:not(.game-badge) { grid-column: 1; } .game-card.featured .game-badge, .game-card.featured h3 { grid-column: 1; } .game-card.featured .game-tags { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: .3rem; } .game-card.featured .game-actions { grid-column: 2; align-self: start; } }
     .game-card-media { display: block; background: var(--pine-deep); }
     .game-card-media { display: flex; align-items: center; justify-content: center; }
@@ -213,6 +214,28 @@
               <div class="game-actions">
                 <a class="btn btn-play" href="./fins-fly-box/">Play Now <span aria-hidden="true">→</span></a>
                 <a class="source-link" href="https://github.com/FlippinFinAdventures/games/tree/main/fins-fly-box" rel="noopener">GitHub / Source <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card featured">
+            <a class="game-card-media" href="./backcountry-ready/" aria-label="Play Backcountry Ready">
+              <img src="./backcountry-ready/assets/preview.png" alt="Backcountry Ready gameplay: a photorealistic Colorado Fall mountain valley with camp site pins, a lit campfire, and the Active Camp build strip" width="1280" height="720" loading="lazy">
+            </a>
+            <div class="game-card-body">
+              <p class="game-badge">Colorado Mountains — Fall</p>
+              <h3><a href="./backcountry-ready/">Backcountry Ready</a></h3>
+              <p>A browser bushcraft and survival trainer where you pack a limited kit, pick a Colorado Fall mountain camp site, and learn to build shelter, start a fire, purify water, find food, handle field first aid, and get rescued by signaling for help or navigating back to the trailhead.</p>
+              <ul class="game-tags" aria-label="Game features">
+                <li>Colorado Fall</li>
+                <li>6 Survival Pillars</li>
+                <li>Real-Time + Pause</li>
+                <li>Field Manual</li>
+                <li>Mobile-Ready</li>
+              </ul>
+              <div class="game-actions">
+                <a class="btn btn-play" href="./backcountry-ready/">Play Now <span aria-hidden="true">→</span></a>
+                <a class="source-link" href="https://github.com/FlippinFinAdventures/games/tree/main/backcountry-ready" rel="noopener">GitHub / Source <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
