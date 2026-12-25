@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track &amp; Sign — Colorado Rockies Wildlife Tracking Trainer | Flippin Fin Adventures</title>
+  <meta name="description" content="Read Colorado Rockies wildlife tracks, scat, rubs, and trail plants. Build your Tracking Skill Level with trail challenges and pop-up field questions." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b362b'/%3E%3Cellipse cx='32' cy='38' rx='12' ry='10' fill='%23d98a1b'/%3E%3Ccircle cx='20' cy='24' r='5' fill='%23d98a1b'/%3E%3Ccircle cx='28' cy='18' r='5' fill='%23d98a1b'/%3E%3Ccircle cx='37' cy='18' r='5' fill='%23d98a1b'/%3E%3Ccircle cx='45' cy='24' r='5' fill='%23d98a1b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" data-nav="home" aria-label="Track &amp; Sign Home">
+        <span class="brand-emblem" aria-hidden="true">🐾</span>
+        <span class="brand-text">
+          <strong>Track &amp; Sign</strong>
+          <small>Colorado Rockies</small>
+        </span>
+      </button>
+
+      <button id="hud-skill" class="skill-hud" data-nav="log" aria-label="Tracking Skill Level — open Field Log">
+        <span class="skill-hud-top">
+          <span class="skill-hud-label">Tracking Skill Level:</span>
+          <strong id="hud-tier" class="tier tier-low">Low</strong>
+          <span id="hud-pct" class="skill-pct">0%</span>
+        </span>
+        <span class="skill-bar" aria-hidden="true"><span id="hud-fill" class="skill-fill"></span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-pill" data-nav="home">Home</button>
+        <button class="nav-pill" data-nav="follow">Follow Trail</button>
+        <button class="nav-pill" data-nav="challenges">Challenges</button>
+        <button class="nav-pill" data-nav="free">Free Trail</button>
+        <button class="nav-pill" data-nav="guide">Field Guide</button>
+        <button class="nav-pill" data-nav="log">Field Log</button>
+      </nav>
+
+      <div class="topbar-utils">
+        <button id="btn-ambience" class="icon-btn" title="Toggle Trail Ambience" aria-label="Toggle Trail Ambience" aria-pressed="false">🌲</button>
+        <button id="btn-mute" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">Flippin Fin Adventures · Outdoor Skill Trainer</div>
+          <h1>Track &amp; Sign</h1>
+          <p class="hero-sub">Hike a Colorado Rockies trail, inspect wildlife tracks, scat, rubs, and trail plants, and learn to read who passed by — and how to stay safe.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-nav="follow">🐾 Follow the Trail</button>
+            <button class="btn btn-secondary" data-nav="challenges">Trail Challenges</button>
+            <button class="btn btn-ghost" data-nav="free">Free Trail Practice</button>
+            <button class="btn btn-ghost" id="btn-quick-quiz-home">❓ Quick Field Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card follow-feature" id="home-follow">
+        <div class="follow-feature-copy">
+          <div class="eyebrow">New Mode · Branching Tracking Hunt</div>
+          <h2>Follow the Trail</h2>
+          <p class="muted small">Pick a target animal, read fresh vs. older sign at each trail junction, work out its direction of travel, and choose the right fork before daylight runs out. Reach the end to snap a Wildlife Camera Sighting for your album.</p>
+        </div>
+        <div class="follow-targets" id="home-follow-targets"></div>
+        <button class="btn btn-primary" data-nav="follow">Choose Your Target →</button>
+      </div>
+
+      <div class="home-grid">
+        <div class="card skill-card" id="home-skill-card">
+          <div class="card-head">
+            <h2>Your Tracking Skill</h2>
+            <span id="home-tier" class="tier tier-low">Low</span>
+          </div>
+          <div class="skill-big"><span id="home-pct">0</span><small>%</small></div>
+          <div class="skill-bar lg"><span id="home-fill" class="skill-fill"></span></div>
+          <div class="tier-scale"><span>Low 0–39%</span><span>Med 40–74%</span><span>High 75–100%</span></div>
+          <p id="home-skill-prompt" class="skill-prompt"></p>
+          <ul class="skill-sources">
+            <li><span>+2%</span> Master a track, scat, sign, or plant</li>
+            <li><span>+4%</span> Complete a trail challenge</li>
+            <li><span>+3%</span> Answer a pop-up field question</li>
+            <li><span>+3%</span> Capture a new Wildlife Camera Sighting</li>
+            <li><span>+2%</span> Make a clean Predator Alert safety call</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Trail Challenges</h2><button class="link-btn" data-nav="challenges">See all →</button></div>
+          <div id="home-challenge-list" class="mini-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Wildlife Field Guide</h2><button class="link-btn" data-nav="guide">Open →</button></div>
+          <p class="muted small">8 Colorado species — Black Bear, Mountain Lion, Elk, Mule Deer, Coyote, Moose, Red Fox, Snowshoe Hare — plus trail plants. Study tracks, scat, and rubs &amp; sign.</p>
+          <div class="species-strip" id="home-species-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGES -->
+    <section id="view-challenges" class="view">
+      <div class="section-head">
+        <h1>Trail Challenges</h1>
+        <p class="muted">Five progressive runs through the Colorado Rockies. Inspect each glowing sign on the trail and identify it.</p>
+      </div>
+      <div id="challenge-grid" class="challenge-grid"></div>
+      <div class="card free-card">
+        <div>
+          <h2>Free Trail Practice</h2>
+          <p class="muted small">Every species and sign type, at your own pace.</p>
+        </div>
+        <div class="free-actions">
+          <label class="toggle"><input type="checkbox" id="toggle-timed-free" /> <span>Timed run</span></label>
+          <button class="btn btn-primary" id="btn-start-free">Start Free Trail</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAIL -->
+    <section id="view-trail" class="view">
+      <div class="trail-hud">
+        <div class="trail-title">
+          <button class="btn btn-ghost btn-sm" id="btn-leave-trail">← Leave</button>
+          <div>
+            <strong id="trail-name">Trail</strong>
+            <small id="trail-tag" class="muted"></small>
+          </div>
+        </div>
+        <div class="trail-stats">
+          <span class="stat"><small>Signs</small><strong id="trail-progress">0 / 0</strong></span>
+          <span class="stat"><small>Correct</small><strong id="trail-correct">0</strong></span>
+          <span class="stat" id="trail-timer-wrap" hidden><small>Time</small><strong id="trail-timer">4:00</strong></span>
+          <span class="stat streak-stat"><small>Streak</small><strong id="trail-streak">x1</strong></span>
+          <span class="stat"><small>Score</small><strong id="trail-score">0</strong></span>
+        </div>
+        <div class="trail-tools">
+          <label class="toggle sm"><input type="checkbox" id="toggle-mike-tips" checked /> <span>Mike's Field Tips</span></label>
+          <button class="btn btn-secondary btn-sm" id="btn-quick-quiz-trail">❓ Quick Field Quiz</button>
+        </div>
+      </div>
+      <div class="trail-layout">
+        <div class="trail-stage">
+          <canvas id="trail-canvas" aria-label="Colorado Rockies trail map with clickable trail signs"></canvas>
+          <div class="trail-hint">Tap a glowing sign on the trail to inspect it.</div>
+        </div>
+        <aside class="trail-side card">
+          <h2>Trail Signs</h2>
+          <div id="trail-hotspot-list" class="hotspot-list"></div>
+          <div id="trail-mike" class="mike-tip" hidden><strong>Mike's Field Tip:</strong> <span id="trail-mike-text">Look closely at toe count, claws, and size before you decide.</span></div>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- FOLLOW THE TRAIL: target select -->
+    <section id="view-follow" class="view">
+      <div class="section-head">
+        <h1>Follow the Trail</h1>
+        <p class="muted">Choose a target animal. At each junction, inspect the sign, confirm it's your target's fresh sign, read its direction of travel, and pick the right fork before daylight runs out.</p>
+      </div>
+      <div id="hunt-grid" class="hunt-grid"></div>
+    </section>
+
+    <!-- FOLLOW THE TRAIL: hunt -->
+    <section id="view-hunt" class="view">
+      <div class="trail-hud hunt-hud">
+        <div class="trail-title">
+          <button class="btn btn-ghost btn-sm" id="btn-leave-hunt">← Leave</button>
+          <div class="hunt-target">
+            <span class="target-thumb" id="hunt-target-thumb"></span>
+            <div><strong id="hunt-target-name">Target</strong><small id="hunt-junction" class="muted"></small></div>
+          </div>
+        </div>
+        <div class="daylight-wrap">
+          <div class="daylight-label"><span>☀️ Daylight</span><strong id="hunt-daylight-text">100%</strong>
+            <button class="btn btn-ghost btn-sm" id="btn-hunt-pause" aria-pressed="false">⏸ Pause</button></div>
+          <div class="daylight-bar"><span id="hunt-daylight-fill"></span></div>
+        </div>
+        <div class="trail-stats">
+          <span class="stat streak-stat"><small>Streak</small><strong id="hunt-streak">x1</strong></span>
+          <span class="stat"><small>Score</small><strong id="hunt-score">0</strong></span>
+        </div>
+      </div>
+      <div class="hunt-layout">
+        <div class="hunt-stage" id="hunt-stage"></div>
+        <aside class="card hunt-side">
+          <h2 id="hunt-place">Junction</h2>
+          <p class="muted small" id="hunt-instruction">Inspect each sign on the trail, then choose the fork your target took.</p>
+          <div id="hunt-signs" class="hunt-signs"></div>
+          <div id="hunt-fork-feedback" class="feedback" hidden></div>
+          <div class="fork-row" id="hunt-forks">
+            <button class="btn fork-btn" data-fork="left">⬅ Left Fork</button>
+            <button class="btn fork-btn" data-fork="center">⬆ Center Fork</button>
+            <button class="btn fork-btn" data-fork="right">Right Fork ➡</button>
+          </div>
+          <div class="modal-actions"><button class="btn btn-primary" id="btn-hunt-next" hidden>Next Junction →</button></div>
+          <div class="mike-tip" id="hunt-mike" hidden><strong>Mike's Field Tip:</strong> Fresh sign has sharp edges. Follow the direction the toes or the trail points.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SIGHTINGS ALBUM -->
+    <section id="view-album" class="view">
+      <div class="section-head guide-head">
+        <div>
+          <h1>Wildlife Sightings Album</h1>
+          <p class="muted">Finish a Follow the Trail hunt before daylight runs out to capture a Wildlife Camera Sighting.</p>
+        </div>
+        <div class="region-pills"><button class="region-pill">📍 Colorado Rockies</button></div>
+      </div>
+      <p id="album-progress" class="muted small"></p>
+      <div id="album-grid" class="album-grid"></div>
+    </section>
+
+    <!-- GUIDE -->
+    <section id="view-guide" class="view">
+      <div class="section-head guide-head">
+        <div>
+          <h1>Wildlife Field Guide</h1>
+          <p class="muted">Diagnostic features for tracks, scat, rubs &amp; sign, and trail plants.</p>
+        </div>
+        <div class="region-pills" id="region-pills"></div>
+      </div>
+      <div class="filter-row" id="guide-filters" role="tablist">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="track">Tracks</button>
+        <button class="filter-pill" data-filter="scat">Scat</button>
+        <button class="filter-pill" data-filter="sign">Rubs &amp; Sign</button>
+        <button class="filter-pill" data-filter="plant">Trail Plants</button>
+      </div>
+      <div id="guide-grid" class="guide-grid"></div>
+    </section>
+
+    <!-- LOG -->
+    <section id="view-log" class="view">
+      <div class="section-head">
+        <h1>Field Log</h1>
+        <p class="muted">Your tracking progress, saved on this device.</p>
+      </div>
+      <div class="log-grid">
+        <div class="card skill-card">
+          <div class="card-head"><h2>Tracking Skill Level</h2><span id="log-tier" class="tier tier-low">Low</span></div>
+          <div class="skill-big"><span id="log-pct">0</span><small>%</small></div>
+          <div class="skill-bar lg"><span id="log-fill" class="skill-fill"></span></div>
+          <div class="tier-scale"><span>Low 0–39%</span><span>Med 40–74%</span><span>High 75–100%</span></div>
+          <p id="log-breakdown" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h2>Challenges Completed</h2>
+          <div id="log-challenges" class="mini-list"></div>
+          <h2 class="mt">Field Quiz Accuracy</h2>
+          <p id="log-quiz" class="quiz-acc"></p>
+        </div>
+        <div class="card log-mastery">
+          <h2>Species &amp; Signs Mastered</h2>
+          <div id="log-mastery"></div>
+        </div>
+      </div>
+      <div class="card album-summary">
+        <div class="card-head"><h2>📷 Wildlife Sightings Album</h2><button class="link-btn" data-nav="album">Open Album →</button></div>
+        <p id="log-album" class="muted small"></p>
+        <p id="log-streak" class="muted small"></p>
+        <div id="log-album-strip" class="album-strip"></div>
+      </div>
+      <div class="log-actions"><button class="btn btn-ghost btn-sm" id="btn-reset">Reset Progress</button></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Flippin Fin Adventures · Track &amp; Sign (Colorado Rockies Edition)</span>
+    <span>Practice only — always follow local wildlife safety guidance.</span>
+  </footer>
+
+  <!-- INSPECT SIGN MODAL -->
+  <div id="inspect-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspect-title">
+    <div class="modal-card inspect-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="inspect-eyebrow">Inspect Sign</div>
+          <h2 id="inspect-title">Trail Sign</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-inspect" aria-label="Close">✕</button>
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-visual">
+          <div class="figure-wrap inspect-stage" id="inspect-figure"></div>
+          <div class="brush-status" id="inspect-brush-status" hidden>
+            <span id="inspect-brush-text">🧹 Brush away the cover to reveal the sign</span>
+            <span class="brush-meter"><span id="inspect-brush-fill"></span></span>
+            <button class="btn btn-ghost btn-sm" id="btn-quick-clear">Quick Clear</button>
+          </div>
+          <div class="visual-tools">
+            <button class="btn btn-secondary btn-sm" id="btn-toggle-ruler" aria-pressed="false">📏 Field Ruler</button>
+            <button class="btn btn-ghost btn-sm" id="btn-ruler-unit" hidden>in → cm</button>
+            <button class="btn btn-ghost btn-sm" id="btn-ruler-rotate" hidden>⟳ Rotate</button>
+            <span class="muted small" id="inspect-size"></span>
+          </div>
+          <p class="muted small ruler-hint" id="ruler-hint" hidden>Drag the ruler right over the print to measure its length or width. Rotate it to measure the other way.</p>
+          <div class="context-clues" id="inspect-context"></div>
+          <div class="mike-tip" id="inspect-mike" hidden></div>
+        </div>
+        <div class="inspect-choices">
+          <p class="prompt" id="inspect-prompt">Who left this sign?</p>
+          <div id="inspect-options" class="options"></div>
+          <div id="inspect-feedback" class="feedback" hidden></div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="btn-inspect-next" hidden>Continue on Trail →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP FIELD QUESTION -->
+  <div id="quiz-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <div class="modal-card quiz-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">🧭 Pop-Up Field Question · <span id="quiz-topic"></span></div>
+          <h2 id="quiz-title">Field Question</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-quiz" aria-label="Close">✕</button>
+      </div>
+      <p class="quiz-situation" id="quiz-situation"></p>
+      <p class="prompt" id="quiz-question"></p>
+      <div id="quiz-options" class="options"></div>
+      <div id="quiz-feedback" class="feedback" hidden></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-quiz-next" hidden>Back to the Trail →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUN RESULTS -->
+  <div id="result-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card result-card">
+      <div class="eyebrow">Trail Run Complete</div>
+      <h2 id="result-title">Nice tracking!</h2>
+      <div id="result-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-nav="challenges">Challenges</button>
+        <button class="btn btn-primary" data-nav="log">View Field Log</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- HUNT SIGN INSPECTION -->
+  <div id="hunt-inspect-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="hunt-inspect-title">
+    <div class="modal-card inspect-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="hunt-inspect-eyebrow">Inspect Trail Sign</div>
+          <h2 id="hunt-inspect-title">Sign at the Junction</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-hunt-inspect" aria-label="Close">✕</button>
+      </div>
+      <div class="inspect-body">
+        <div class="inspect-visual">
+          <div class="figure-wrap inspect-stage" id="hunt-inspect-figure"></div>
+          <div class="brush-status" id="hunt-brush-status">
+            <span id="hunt-brush-text">🧹 Brush away the cover to reveal the sign</span>
+            <span class="brush-meter"><span id="hunt-brush-fill"></span></span>
+            <button class="btn btn-ghost btn-sm" id="btn-hunt-quick-clear">Quick Clear</button>
+          </div>
+          <div class="visual-tools">
+            <button class="btn btn-secondary btn-sm" id="btn-hunt-ruler" aria-pressed="false">📏 Field Ruler</button>
+            <button class="btn btn-ghost btn-sm" id="btn-hunt-ruler-unit" hidden>in → cm</button>
+            <button class="btn btn-ghost btn-sm" id="btn-hunt-ruler-rotate" hidden>⟳ Rotate</button>
+          </div>
+        </div>
+        <div class="inspect-choices" id="hunt-inspect-details">
+          <p class="prompt">Is this your target animal's fresh sign? Which way is it heading?</p>
+          <div id="hunt-inspect-clues" class="context-clues"></div>
+          <div id="hunt-inspect-verdict" class="feedback" hidden></div>
+          <div class="modal-actions"><button class="btn btn-primary" id="btn-hunt-inspect-done">Back to Junction →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREDATOR ALERT -->
+  <div id="alert-modal" class="modal alert-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="alert-title">
+    <div class="modal-card alert-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow alert-eyebrow">⚠️ Predator Alert</div>
+          <h2 id="alert-title">Fresh Predator Sign</h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-alert-pause" aria-pressed="false">⏸ Pause</button>
+      </div>
+      <div class="alert-countdown"><span id="alert-bar"></span></div>
+      <p class="small muted" id="alert-timer-text"></p>
+      <p class="quiz-situation" id="alert-situation"></p>
+      <p class="prompt">What is the immediate safety call?</p>
+      <div id="alert-options" class="options"></div>
+      <div id="alert-feedback" class="feedback" hidden></div>
+      <div class="modal-actions"><button class="btn btn-primary" id="btn-alert-next" hidden>Continue →</button></div>
+    </div>
+  </div>
+
+  <!-- WILDLIFE CAMERA SIGHTING -->
+  <div id="sighting-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="sighting-title">
+    <div class="modal-card sighting-card">
+      <div class="eyebrow">📷 Wildlife Camera Sighting</div>
+      <h2 id="sighting-title">You found your target!</h2>
+      <p class="muted small" id="sighting-story"></p>
+      <div class="viewfinder" id="sighting-viewfinder">
+        <div id="sighting-image" class="sighting-image"></div>
+        <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
+        <span class="vf-rec">● REC</span>
+        <span class="vf-zoom">4.0×</span>
+        <div class="flash" id="sighting-flash"></div>
+        <div class="sighting-locked" id="sighting-locked">Frame your shot…</div>
+      </div>
+      <div id="sighting-result" class="feedback ok" hidden></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-snap">📸 Snap Sighting Photo</button>
+        <button class="btn btn-secondary btn-call" id="btn-sighting-call" data-play-call="" hidden>🔊 Play Call</button>
+        <button class="btn btn-secondary" id="btn-sighting-album" hidden data-nav="album">View Sightings Album</button>
+        <button class="btn btn-ghost" id="btn-sighting-done" hidden data-nav="follow">More Hunts</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data/colorado-rockies.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/trailRenderer.js"></script>
+  <script src="js/inspectTools.js"></script>
+  <script src="js/hunt.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
