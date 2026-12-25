@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Fin's Ice Toss — a just-for-fun ice fishing arcade game from Flippin Fin Adventures. Mike tosses Fin toward a basket in the center of three rings on a frozen mountain lake.">
+  <meta name="theme-color" content="#183a2c">
+  <title>Fin's Ice Toss · Flippin Fin Adventures</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183a2c'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%90%9F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">🎣</span>
+        <span class="brand-text"><strong>Fin's Ice Toss</strong><small>Flippin Fin Adventures · Just for Fun</small></span>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Game mode">
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="challenge" id="mode-challenge"><span class="tab-ice">Ice </span>Challenge</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="classic" id="mode-classic">Classic<span class="tab-sub"> 5 Toss</span></button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="windy" id="mode-windy">Windy<span class="tab-sub"> Lake</span></button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="free" id="mode-free">Free<span class="tab-sub"> Toss</span></button>
+      </div>
+      <button class="icon-btn" id="mute-btn" type="button" aria-pressed="false" aria-label="Mute sound" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="hud" aria-label="Scoreboard">
+      <div class="hud-item hud-round" id="hud-round-wrap"><span class="hud-label">Round</span><strong id="hud-round" class="round-pill">1</strong></div>
+      <div class="hud-item"><span class="hud-label" id="hud-toss-label">Toss</span><strong id="hud-toss">1 / 5</strong></div>
+      <div class="hud-item"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="hud-item hud-goal" id="hud-goal-wrap"><span class="hud-label">Goal</span><strong id="hud-goal">150</strong><span class="goal-bar" aria-hidden="true"><span id="hud-goal-fill"></span></span></div>
+      <div class="hud-item" id="hud-streak-wrap"><span class="hud-label">Streak</span><strong id="hud-streak">0</strong></div>
+      <div class="hud-item"><span class="hud-label">Best</span><strong id="hud-best">0</strong></div>
+      <div class="hud-item hud-wind" id="hud-wind-wrap"><span class="hud-label">Wind</span><strong id="hud-wind">Calm</strong></div>
+    </section>
+
+    <div class="play-grid">
+      <div class="stage-card">
+        <canvas id="game" width="1280" height="720" aria-label="Frozen lake with Mike at the ice hole on the left and the three-ring target with a center basket on the right"></canvas>
+        <div class="stage-banner" id="stage-banner" hidden></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="reaction-card" id="reaction-card">
+          <canvas id="fin-portrait" width="220" height="220" aria-label="Fin's reaction"></canvas>
+          <div class="bubble" id="fin-bubble" aria-live="polite">
+            <span class="bubble-name">Fin says</span>
+            <span id="fin-quote">Ready when you are, Mike!</span>
+          </div>
+        </div>
+
+        <div class="result-card" id="result-card">
+          <div class="result-head">
+            <span class="eyebrow">Last Throw</span>
+            <strong class="result-title" id="result-title">Set your toss</strong>
+          </div>
+          <div class="result-stats">
+            <div><span class="hud-label">Points</span><strong id="result-points">—</strong></div>
+            <div><span class="hud-label">From center</span><strong id="result-dist">—</strong></div>
+          </div>
+          <p class="result-detail muted small" id="result-detail">Drag on the Launch Pad and let go to toss Fin toward the basket.</p>
+        </div>
+
+        <ol class="throw-log" id="throw-log" aria-label="Throws this round"></ol>
+      </aside>
+    </div>
+
+    <section class="challenge-strip" id="challenge-strip" aria-live="polite">
+      <span class="strip-round" id="strip-round">Round 1</span>
+      <span class="strip-twist" id="strip-twist">Warm-Up on the Ice</span>
+      <span class="strip-fish" id="strip-fish">Fin · 2 lb</span>
+      <label class="practice-pick" id="practice-pick" hidden>Practice round
+        <select id="practice-round" aria-label="Practice an Ice Challenge round">
+          <option value="0">Free practice</option>
+          <option value="1">Round 1 · Warm-Up</option>
+          <option value="2">Round 2 · Heavy Fish</option>
+          <option value="3">Round 3 · Obstacles</option>
+          <option value="4">Round 4 · Bandits</option>
+          <option value="5">Round 5 · Mayhem</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="controls-card launch-card" aria-label="Launch pad">
+      <div class="launch-side">
+        <div class="launch-title"><span aria-hidden="true">🎯</span> Launch Pad</div>
+        <p class="launch-hint" id="pad-hint">Press and drag inside the pad to aim. <strong>Let go to toss Fin!</strong></p>
+        <p class="launch-tip muted small" id="pad-tip">Drag back into the <b>Cancel</b> corner and let go to back out without tossing.</p>
+        <button class="toss-btn secondary" id="next-btn" type="button" hidden>Next Toss</button>
+        <span class="toss-hint muted small" id="pad-keys">Keyboard: arrows aim · Space / Enter tosses or continues</span>
+      </div>
+      <div class="pad-frame">
+        <canvas id="launch-pad" width="900" height="220" tabindex="0" role="application" aria-label="Launch Pad. Horizontal is Power, gentle on the left to full send on the right. Vertical is Height, low at the bottom to high at the top. Press and drag to aim, release to toss Fin. Release in the bottom-left Cancel corner to cancel."></canvas>
+        <div class="pad-overlay" id="pad-overlay" hidden aria-hidden="true"><span id="pad-overlay-text">Next Toss ▸</span><small>tap the pad or press Space</small></div>
+      </div>
+    </section>
+
+    <section class="howto card">
+      <h2>How to play</h2>
+      <div class="howto-grid">
+        <p><strong>1. Drag &amp; release on the Launch Pad.</strong> Power runs left (Gentle) to right (Full Send); Height runs bottom (Low) to top (High). Let go to toss Fin! High lobs drop steeply into the basket and barely slide. Low skimmers glide a long way across the ice.</p>
+        <p><strong>2. Play by feel.</strong> No numbers while you aim. Changed your mind? Drag into the <b>Cancel</b> corner and let go. Fin scores where he <em>stops</em>: Basket <b>100</b> · Inner ring <b>60</b> · Middle ring <b>35</b> · Outer ring <b>15</b>.</p>
+        <p><strong>3. Watch the rim.</strong> Clip the basket rim and Fin goes <em>DOINK!</em> and bounces out onto the ice. Slide into the basket wall and he bumps off.</p>
+        <p><strong>4. Ice Challenge.</strong> Rounds of 5 tosses that get harder: <b>Round 2</b> brings heavier fish (Hefty 6 lb, Lunker 10 lb) that need more Power, <b>Round 3</b> adds ice shanties, snowbanks, and overhanging branches that block your favorite angle but always leave a way in, <b>Round 4</b> brings wolf and black bear bandits, and <b>Round 5+</b> mixes it all with wind. Beat the Round Goal to advance!</p>
+        <p><strong>5. Build a streak.</strong> Scoring throws in a row add streak bonus points. Fin has opinions about every throw.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer muted small">
+      <span>Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved.</span>
+      <span>Original art &amp; sounds · v2</span>
+    </footer>
+  </main>
+
+  <div class="modal" id="summary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="modal-card">
+      <span class="eyebrow" id="summary-mode">Classic · 5 Toss</span>
+      <h2 id="summary-title">Round Summary</h2>
+      <div class="rank-badge" id="summary-rank">Ice Skimmer</div>
+      <div class="summary-grid">
+        <div><span class="hud-label">Total Score</span><strong id="sum-total">0</strong></div>
+        <div><span class="hud-label">Basket Swishes</span><strong id="sum-swishes">0</strong></div>
+        <div><span class="hud-label">Best Throw</span><strong id="sum-best">0</strong></div>
+        <div><span class="hud-label">Best Streak</span><strong id="sum-streak">0</strong></div>
+      </div>
+      <p class="muted small" id="summary-note"></p>
+      <ol class="throw-log summary-log" id="summary-log"></ol>
+      <div class="next-twist" id="next-twist" hidden></div>
+      <div class="modal-actions">
+        <button class="toss-btn" id="play-again-btn" type="button">Play Again</button>
+        <button class="toss-btn secondary" id="restart-btn" type="button" hidden>Start Round 1</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
