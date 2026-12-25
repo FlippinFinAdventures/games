@@ -2,7 +2,7 @@
 
 Cornhole meets curling on a frozen Colorado lake: Mike pulls Fin out of the ice hole and tosses him toward a basket sitting in the center of three rings painted on the ice.
 
-**Play:** open `index.html` in any modern browser (desktop or phone). Planned home: flippinfinadventures.com/games/ (Just for Fun category).
+**Play:** [flippinfinadventures.com/games/fins-ice-toss](https://flippinfinadventures.com/games/fins-ice-toss/) — or open `index.html` in any modern browser (desktop or phone). Listed on flippinfinadventures.com/games/ in the Just for Fun category.
 
 ## How to play
 
@@ -45,16 +45,18 @@ High Score, Best Streak, Total Swishes, Total Tosses, mute, and last mode are sa
 - `index.html` — page structure
 - `css/styles.css` — Flippin Fin Adventures styling
 - `js/physics.js` — flight, rim bounce, basket, and ice-slide physics (feet / seconds)
-- `js/art.js` — placeholder Canvas art; `IceArt.loadImage(slot, url)` swaps in realistic images (slots: backdrop, mike, fin, basket)
+- `js/art.js` — original Canvas art, including Fin drawn to match Fin from Fin's Fly Box; `IceArt.loadImage(slot, url)` can swap in image art (slots: backdrop, mike, fin, basket)
 - `js/audio.js` — procedural WebAudio sound effects; `IceAudio.loadSample(name, url)` swaps in recorded sounds
 - `js/storage.js` — localStorage stats
-- `js/game.js` — game flow, controls, camera, scoring, reactions
+- `js/game.js` — game flow, 2D Launch Pad controls, camera, scoring, reactions
+- `assets/preview.png` — 16:9 preview image (1280×720)
+- `CREDITS.md` — asset credits
 
-All art and sound in this v1 prototype are original and generated in code. No external scripts, fonts, trackers, or network requests.
+All art and sound are original and generated in code. No external scripts, fonts, trackers, or network requests. See `CREDITS.md`.
 
 ## Credits
 
-Created by Flippin Fin Adventures.
+Created by Flippin Fin Adventures. See `CREDITS.md`.
 
 ## License
 

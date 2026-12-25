@@ -106,6 +106,7 @@
       transition: box-shadow .15s ease, transform .15s ease;
     }
     .game-card:hover { box-shadow: 0 8px 26px rgba(15, 42, 51, 0.14); transform: translateY(-2px); }
+    .game-card-fun { border-top-color: var(--sunset); }
     .game-card-media { position: relative; display: block; background: var(--pine-deep); aspect-ratio: 16 / 9; overflow: hidden; }
     .game-card-media img { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
     .edition-badge {
@@ -199,10 +200,10 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Play Now</p>
-            <h2 id="games-title">Live Games</h2>
+            <p class="eyebrow">Play Now · Learn Outdoor Skills</p>
+            <h2 id="games-title">Outdoor Skill Games</h2>
           </div>
-          <span class="count">3 games ready to play</span>
+          <span class="count">3 skill games ready to play</span>
         </div>
 
         <div class="game-grid" id="game-grid">
@@ -270,11 +271,46 @@
       </div>
     </section>
 
+    <section class="section section-fun" aria-labelledby="fun-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Just for Fun</p>
+            <h2 id="fun-title">Just for Fun</h2>
+          </div>
+          <span class="count">1 arcade game ready to play</span>
+        </div>
+
+        <div class="game-grid" id="fun-grid">
+          <article class="game-card game-card-fun">
+            <a class="game-card-media" href="./fins-ice-toss/" aria-label="Play Fin's Ice Toss">
+              <img src="./fins-ice-toss/assets/preview.png" alt="Fin's Ice Toss gameplay: Mike celebrates a SWISH on a frozen mountain lake as Fin lands in the basket at the center of three rings, above the 2D Launch Pad" width="1280" height="720" loading="lazy">
+              <span class="edition-badge">Arcade · Drag &amp; Release</span>
+            </a>
+            <div class="game-card-body">
+              <h3><a href="./fins-ice-toss/">Fin's Ice Toss</a></h3>
+              <p>Drag and release on the 2D Launch Pad to toss Fin toward the basket in the center of three rings on a frozen lake, and see where he slides to a stop.</p>
+              <ul class="game-tags" aria-label="Game features">
+                <li>2D Launch Pad</li>
+                <li>Classic, Windy Lake &amp; Free Toss</li>
+                <li>Fin's Reactions</li>
+                <li>Mobile-Ready</li>
+              </ul>
+              <div class="game-actions">
+                <a class="btn btn-play" href="./fins-ice-toss/">Play Now <span aria-hidden="true">→</span></a>
+                <a class="btn btn-source" href="https://github.com/FlippinFinAdventures/games/tree/main/fins-ice-toss" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="soon-title">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">In the Works</p>
+            <p class="eyebrow">In the Works · Outdoor Skill Games</p>
             <h2 id="soon-title">Coming Soon</h2>
           </div>
           <span class="count">5 more games on the way</span>

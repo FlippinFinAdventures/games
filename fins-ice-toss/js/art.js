@@ -1,10 +1,10 @@
-/* Fin's Ice Toss — placeholder Canvas art (clean, lively shapes).
+/* Fin's Ice Toss — original Canvas art (clean, lively shapes).
  * Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved.
  *
- * Everything is drawn procedurally so the v1 prototype has zero image downloads.
+ * Everything is drawn procedurally so the game has zero image downloads.
  * Each draw function checks Art.assets first: when a realistic image is loaded for a
  * slot (e.g. Art.loadImage("backdrop", "assets/lake-winter.jpg")), it is drawn instead
- * of the placeholder. Slots: backdrop, mike, fin, basket.
+ * of the canvas art. Slots: backdrop, mike, fin, basket.
  */
 (function () {
   "use strict";
