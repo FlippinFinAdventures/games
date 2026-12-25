@@ -1,0 +1,61 @@
+# Fin's Ice Toss
+
+Cornhole meets curling on a frozen Colorado lake: Mike pulls Fin out of the ice hole and tosses him toward a basket sitting in the center of three rings painted on the ice.
+
+**Play:** open `index.html` in any modern browser (desktop or phone). Planned home: flippinfinadventures.com/games/ (Just for Fun category).
+
+## How to play
+
+1. **Aim on the Launch Pad.** It is a 2D graph: **Power** runs along the bottom from Gentle (left) to Full Send (right), and **Height (Loft)** runs up the side from Low (bottom) to High (top). Press and drag the glowing puck with the mouse or a finger; Mike's launch arrow and the short dotted aim arc follow live.
+2. **Let go to toss Fin!** Releasing anywhere on the pad launches immediately. Changed your mind mid-drag? Drag into the **Cancel** corner (bottom-left) and let go to back out without tossing. There is no numeric readout while aiming, so throws are played by feel. After Fin stops, tap the pad, press **Next Toss** (shown on the pad), or press Space to continue.
+3. Fin scores where he **stops**:
+
+| Where Fin stops | Points |
+| --- | --- |
+| Inside the basket (SWISH!) | 100 |
+| Inner ring | 60 |
+| Middle ring | 35 |
+| Outer ring | 15 |
+| Too short / way past | 0 |
+
+High lobs drop steeply and barely slide, so they can drop straight into the basket. Low skimmers keep their speed and glide a long way across the ice. Clip the basket rim and Fin bounces off with a DOINK; slide into the basket wall and he bumps off. Scoring throws in a row build a streak bonus (+5 per streak step, plus +10 on a swish during a streak). Every throw shows how far Fin stopped from the center, in feet and inches.
+
+Fin reacts to every throw with a portrait, a speech bubble, and an on-ice quip.
+
+## Modes
+
+- **Classic · 5 Toss** — 5 throws, gentle target-distance variety, aim preview dots for the first part of the arc.
+- **Windy Lake** — 5 throws, changing wind gusts (flag + mph) and target distances, shorter aim preview.
+- **Free Toss** — endless practice. Shows a small "Last toss" ghost dot on the Launch Pad (Classic and Windy Lake do not, so those are played by feel).
+
+After 5 throws the Round Summary shows Total Score, Basket Swishes, Best Throw, Best Streak, and an Ice Angler Rank (Frozen Rookie, Ice Skimmer, Bucket Sniper, Lake Legend).
+
+## Controls
+
+- Mouse or touch: press and drag on the Launch Pad, release to toss. Release in the bottom-left Cancel corner to cancel. Between throws, tap the pad (or the Next Toss overlay) to continue.
+- Keyboard: ↑ / ↓ Height, ← / → Power, Space / Enter to toss or continue.
+- 🔊 button mutes sound.
+
+## Saves
+
+High Score, Best Streak, Total Swishes, Total Tosses, mute, and last mode are saved in `localStorage` under `fins_ice_toss_v1`.
+
+## Files
+
+- `index.html` — page structure
+- `css/styles.css` — Flippin Fin Adventures styling
+- `js/physics.js` — flight, rim bounce, basket, and ice-slide physics (feet / seconds)
+- `js/art.js` — placeholder Canvas art; `IceArt.loadImage(slot, url)` swaps in realistic images (slots: backdrop, mike, fin, basket)
+- `js/audio.js` — procedural WebAudio sound effects; `IceAudio.loadSample(name, url)` swaps in recorded sounds
+- `js/storage.js` — localStorage stats
+- `js/game.js` — game flow, controls, camera, scoring, reactions
+
+All art and sound in this v1 prototype are original and generated in code. No external scripts, fonts, trackers, or network requests.
+
+## Credits
+
+Created by Flippin Fin Adventures.
+
+## License
+
+Copyright (c) 2026 Flippin Fin Adventures — All Rights Reserved. See `LICENSE`.
