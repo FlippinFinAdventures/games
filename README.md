@@ -33,6 +33,7 @@ games/
 
 - **[Fin's Fly Box — Colorado Trout Edition](fins-fly-box/)** — A browser fly-fishing trainer and game where Fin the Fish coaches you through reading Colorado trout streams, matching the hatch, picking flies & streamers, and landing Brown, Rainbow, Cutthroat, and Brook trout. Play: https://flippinfinadventures.com/games/fins-fly-box/
 - **[Backcountry Ready — Colorado Mountains, Fall Edition](backcountry-ready/)** — A browser bushcraft and survival trainer where you pack a limited kit and learn to build shelter, start a fire, purify water, find food, handle field first aid, and get rescued in the Colorado Fall backcountry. Play: https://flippinfinadventures.com/games/backcountry-ready/
+- **[Track & Sign — Colorado Rockies Edition](track-and-sign/)** — A browser wildlife tracking trainer where you read Colorado Rockies tracks, scat, rubs, and trail plants, brush away cover and use a Field Ruler to inspect sign, follow branching trails on Bull Elk hunts, and hear real animal calls. Play: https://flippinfinadventures.com/games/track-and-sign/
 
 ---
 
