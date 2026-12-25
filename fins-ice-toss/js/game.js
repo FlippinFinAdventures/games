@@ -350,8 +350,8 @@
       });
     }
   }
-  function floater(x, y, text, color) {
-    state.floaters.push({ x, y, text, color: color || "#183a2c", age: 0, life: 1.6 });
+  function floater(x, y, text, color, kind) {
+    state.floaters.push({ x, y, text, color: color || "#183a2c", age: 0, life: 1.6, kind: kind || "fx" });
   }
   function banner(text) {
     const b = $("#stage-banner");
@@ -433,7 +433,7 @@
     else { banner(ZONE_LABEL[r.zone] + " · 0"); Audio.play("sad"); }
 
     const stopSp = worldToScreen(r.stopX, 0);
-    floater(stopSp.x + (r.inBasket ? 0 : 0), stopSp.y - (r.inBasket ? 150 : 125), (pts > 0 ? "+" + pts : "0") + (bonus ? " (incl. +" + bonus + " streak)" : ""), pts > 0 ? "#c95224" : "#5f5a4f");
+    floater(stopSp.x, stopSp.y - (r.inBasket ? 150 : 125), (pts > 0 ? "+" + pts : "0") + (bonus ? " (incl. +" + bonus + " streak)" : ""), pts > 0 ? "#c95224" : "#5f5a4f", "score");
 
     // result card
     $("#result-title").textContent = ZONE_LABEL[r.zone] + (r.rimHits && !r.inBasket ? " (rim DOINK)" : r.wallBump ? " (basket bump)" : "");
@@ -669,27 +669,40 @@
     });
     ctx.globalAlpha = 1;
 
-    // floaters
-    state.floaters.forEach((f) => {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - f.age / f.life);
-      ctx.font = "900 30px 'Segoe UI', system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,0.9)";
-      ctx.strokeText(f.text, f.x, f.y);
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.text, f.x, f.y);
-      ctx.restore();
-    });
-
-    // on-ice quip
+    // on-ice quip bubble geometry (used to keep the score pop-up clear of it)
+    let quipBox = null;
     if (s && state.phase === "result" && state.quip) {
       const r = s.result;
       const q = worldToScreen(r.inBasket ? state.targetX : r.stopX, 0);
       const qx = Math.max(160, Math.min(W - 160, q.x));
       const qy = r.inBasket ? bg.topY - finLen * 0.75 - 34 : q.y - 62;
-      Art.drawQuip(ctx, qx, qy, state.quip.text, 420);
+      ctx.save();
+      ctx.font = "700 22px 'Segoe UI', system-ui, sans-serif";
+      const qw = Math.min(420, ctx.measureText(state.quip.text).width + 28);
+      ctx.restore();
+      quipBox = { x: qx, top: qy - 40, bottom: qy + 12, halfW: qw / 2 };
     }
+
+    // floaters
+    state.floaters.forEach((f) => {
+      let fy = f.y;
+      // score pop-up: never let it drift down onto Fin's speech bubble
+      if (quipBox && f.kind === "score" && Math.abs(f.x - quipBox.x) < quipBox.halfW + 150) {
+        fy = Math.min(fy, quipBox.top - 20);
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - f.age / f.life);
+      ctx.font = "900 30px 'Segoe UI', system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.strokeText(f.text, f.x, fy);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, fy);
+      ctx.restore();
+    });
+
+    // on-ice quip
+    if (quipBox) Art.drawQuip(ctx, quipBox.x, quipBox.bottom - 12, state.quip.text, 420);
 
     // distance readout marker line on result
     if (s && state.phase === "result" && s.result && !s.result.inBasket) {
