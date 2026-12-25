@@ -224,3 +224,61 @@ input[type="range"]:disabled { opacity: 0.55; cursor: default; }
 #next-btn { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; border: 0; }
 .launch-side { position: relative; }
 @media (max-width: 560px) { #throw-log { display: none; } }
+
+/* ---------- v2 Ice Challenge ---------- */
+.hud-round strong.round-pill { display: inline-block; background: var(--pine); color: #fff8e6; border-radius: 999px; padding: 0 12px; font-size: 1rem; line-height: 1.5; }
+.hud-goal { position: relative; flex-wrap: wrap; }
+.goal-bar { flex-basis: 100%; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 1px 0 3px; }
+.goal-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f2c55c, #e08a2a 60%, #c95224); border-radius: 999px; transition: width 0.4s ease; }
+.hud-goal.met strong { color: #2f7a4f; }
+.challenge-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; padding: 5px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); font-size: 0.9rem; }
+.challenge-strip[hidden] { display: none !important; }
+.strip-round { background: var(--ember); color: #fff; font-weight: 800; border-radius: 999px; padding: 1px 10px; font-size: 0.82rem; white-space: nowrap; }
+.strip-twist { font-weight: 800; color: var(--pine); }
+.strip-fish { margin-left: auto; background: var(--aspen-soft); border: 1px solid #e6c77a; color: #5a3d06; font-weight: 800; border-radius: 999px; padding: 1px 10px; font-size: 0.82rem; white-space: nowrap; }
+.practice-pick { margin-left: auto; display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--pine); font-size: 0.85rem; }
+.practice-pick select { font: inherit; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink); max-width: 100%; }
+.next-twist { margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--aspen-soft); border: 1px dashed var(--aspen); color: #5a3d06; font-weight: 700; }
+.modal-actions { gap: 10px; }
+.rank-badge.cleared { background: linear-gradient(90deg, #7fd39b, #3fa66a); color: #0d2b1a; }
+.rank-badge.failed { background: linear-gradient(90deg, #f1d3c6, #e6a98c); color: #4a1d0c; }
+
+@media (max-width: 900px) {
+  .mode-tab .tab-sub { display: none; }
+}
+@media (max-width: 560px) {
+  .mode-tab { font-size: 0.8rem; padding: 5px 4px; }
+  .hud-round strong.round-pill { font-size: 0.92rem; padding: 0 9px; }
+  .challenge-strip { margin-bottom: 6px; padding: 3px 8px; gap: 6px; font-size: 0.8rem; }
+  .goal-bar { height: 5px; }
+  .practice-pick { font-size: 0.78rem; }
+}
+
+/* v2 mobile fit: keep HUD on one line and the strip compact so the Launch Pad stays on one phone screen */
+.hud-goal strong { white-space: nowrap; }
+.goal-bar { width: 100%; }
+@media (max-width: 560px) {
+  .hud { gap: 4px; }
+  .hud-item { padding: 3px 2px; min-width: 0; }
+  .hud-item strong { font-size: 0.92rem; white-space: nowrap; }
+  .hud-label { font-size: 0.58rem; letter-spacing: 0.03em; }
+  .hud-goal { flex-direction: column; align-items: stretch; }
+  .hud-goal .hud-label { align-self: center; }
+  .hud-goal strong { align-self: center; font-size: 0.86rem; }
+  .goal-bar { flex-basis: auto; margin: 1px 3px 2px; width: auto; }
+  .hud-round strong.round-pill { font-size: 0.86rem; padding: 0 8px; }
+  .challenge-strip { margin-bottom: 6px; padding: 2px 8px; min-height: 24px; }
+  .mode-tab { font-size: 0.82rem; }
+}
+.tab-ice { } @media (max-width: 900px) { .tab-ice { display: none; } }
+
+@media (max-width: 560px) {
+  .challenge-strip { flex-wrap: nowrap; overflow: hidden; }
+  .strip-twist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .strip-fish { flex: none; }
+}
+
+@media (max-width: 560px) {
+  /* v2 adds the round HUD + challenge strip; a slightly shorter pad keeps the whole pad on one 390x844 screen */
+  #launch-pad { height: 166px; }
+}

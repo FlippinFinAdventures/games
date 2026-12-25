@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const KEY = "fins_ice_toss_v1";
-  const DEFAULTS = { highScore: 0, bestStreak: 0, totalSwishes: 0, totalTosses: 0, muted: false, lastMode: "classic" };
+  const DEFAULTS = { highScore: 0, bestStreak: 0, totalSwishes: 0, totalTosses: 0, muted: false, lastMode: "classic", bestRound: 0, bestChallengeScore: 0 };
 
   function load() {
     try {

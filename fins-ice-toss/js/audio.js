@@ -115,6 +115,50 @@
     tick() {
       tone(1200, ctx.currentTime, 0.03, "square", 0.03);
     },
+    // Heavy fish landing: deep thud + snow puff.
+    thud() {
+      const t = ctx.currentTime;
+      tone(95, t, 0.28, "sine", 0.55, 38);
+      tone(60, t, 0.4, "triangle", 0.3, 30);
+      noiseBurst(t, 0.3, "lowpass", 900, 120, 0.5, 0.6);
+    },
+    // Obstacle BONK (shanty wall / pine branch).
+    bonk() {
+      const t = ctx.currentTime;
+      tone(300, t, 0.18, "square", 0.18, 120);
+      tone(180, t + 0.02, 0.22, "sine", 0.35, 70);
+      noiseBurst(t, 0.12, "bandpass", 1400, 500, 0.3, 1.2);
+    },
+    // Wolf: two short barks.
+    bark() {
+      const t = ctx.currentTime;
+      [0, 0.2].forEach((d) => {
+        tone(520, t + d, 0.12, "sawtooth", 0.16, 240);
+        noiseBurst(t + d, 0.1, "bandpass", 1200, 600, 0.18, 2);
+      });
+    },
+    growl() {
+      const t = ctx.currentTime;
+      tone(110, t, 0.6, "sawtooth", 0.12, 80);
+      tone(116, t, 0.6, "sawtooth", 0.1, 84);
+    },
+    // Bear rumble.
+    rumble() {
+      const t = ctx.currentTime;
+      tone(70, t, 0.8, "sawtooth", 0.22, 48);
+      noiseBurst(t, 0.7, "lowpass", 300, 120, 0.25, 0.8);
+    },
+    // Comedic steal: slide whistle down + scurrying feet.
+    steal() {
+      const t = ctx.currentTime;
+      tone(1500, t, 0.7, "sine", 0.2, 380);
+      for (let i = 0; i < 9; i++) noiseBurst(t + 0.25 + i * 0.07, 0.04, "highpass", 2000, 0, 0.12, 1);
+    },
+    roundClear() {
+      const t = ctx.currentTime;
+      [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * 0.09, 0.32, "triangle", 0.2));
+      [659, 784, 988].forEach((f) => tone(f, t + 0.5, 0.7, "sine", 0.08));
+    },
     roundEnd() {
       const t = ctx.currentTime;
       [659, 784, 988, 784, 1047].forEach((f, i) => tone(f, t + i * 0.13, 0.3, "triangle", 0.18));

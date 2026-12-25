@@ -17,7 +17,8 @@
         <span class="brand-text"><strong>Fin's Ice Toss</strong><small>Flippin Fin Adventures · Just for Fun</small></span>
       </div>
       <div class="mode-tabs" role="tablist" aria-label="Game mode">
-        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="classic" id="mode-classic">Classic<span class="tab-sub"> 5 Toss</span></button>
+        <button class="mode-tab active" role="tab" aria-selected="true" data-mode="challenge" id="mode-challenge"><span class="tab-ice">Ice </span>Challenge</button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-mode="classic" id="mode-classic">Classic<span class="tab-sub"> 5 Toss</span></button>
         <button class="mode-tab" role="tab" aria-selected="false" data-mode="windy" id="mode-windy">Windy<span class="tab-sub"> Lake</span></button>
         <button class="mode-tab" role="tab" aria-selected="false" data-mode="free" id="mode-free">Free<span class="tab-sub"> Toss</span></button>
       </div>
@@ -27,9 +28,11 @@
 
   <main class="app-shell">
     <section class="hud" aria-label="Scoreboard">
+      <div class="hud-item hud-round" id="hud-round-wrap"><span class="hud-label">Round</span><strong id="hud-round" class="round-pill">1</strong></div>
       <div class="hud-item"><span class="hud-label" id="hud-toss-label">Toss</span><strong id="hud-toss">1 / 5</strong></div>
       <div class="hud-item"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
-      <div class="hud-item"><span class="hud-label">Streak</span><strong id="hud-streak">0</strong></div>
+      <div class="hud-item hud-goal" id="hud-goal-wrap"><span class="hud-label">Goal</span><strong id="hud-goal">150</strong><span class="goal-bar" aria-hidden="true"><span id="hud-goal-fill"></span></span></div>
+      <div class="hud-item" id="hud-streak-wrap"><span class="hud-label">Streak</span><strong id="hud-streak">0</strong></div>
       <div class="hud-item"><span class="hud-label">Best</span><strong id="hud-best">0</strong></div>
       <div class="hud-item hud-wind" id="hud-wind-wrap"><span class="hud-label">Wind</span><strong id="hud-wind">Calm</strong></div>
     </section>
@@ -65,6 +68,22 @@
       </aside>
     </div>
 
+    <section class="challenge-strip" id="challenge-strip" aria-live="polite">
+      <span class="strip-round" id="strip-round">Round 1</span>
+      <span class="strip-twist" id="strip-twist">Warm-Up on the Ice</span>
+      <span class="strip-fish" id="strip-fish">Fin · 2 lb</span>
+      <label class="practice-pick" id="practice-pick" hidden>Practice round
+        <select id="practice-round" aria-label="Practice an Ice Challenge round">
+          <option value="0">Free practice</option>
+          <option value="1">Round 1 · Warm-Up</option>
+          <option value="2">Round 2 · Heavy Fish</option>
+          <option value="3">Round 3 · Obstacles</option>
+          <option value="4">Round 4 · Bandits</option>
+          <option value="5">Round 5 · Mayhem</option>
+        </select>
+      </label>
+    </section>
+
     <section class="controls-card launch-card" aria-label="Launch pad">
       <div class="launch-side">
         <div class="launch-title"><span aria-hidden="true">🎯</span> Launch Pad</div>
@@ -85,7 +104,8 @@
         <p><strong>1. Drag &amp; release on the Launch Pad.</strong> Power runs left (Gentle) to right (Full Send); Height runs bottom (Low) to top (High). Let go to toss Fin! High lobs drop steeply into the basket and barely slide. Low skimmers glide a long way across the ice.</p>
         <p><strong>2. Play by feel.</strong> No numbers while you aim. Changed your mind? Drag into the <b>Cancel</b> corner and let go. Fin scores where he <em>stops</em>: Basket <b>100</b> · Inner ring <b>60</b> · Middle ring <b>35</b> · Outer ring <b>15</b>.</p>
         <p><strong>3. Watch the rim.</strong> Clip the basket rim and Fin goes <em>DOINK!</em> and bounces out onto the ice. Slide into the basket wall and he bumps off.</p>
-        <p><strong>4. Build a streak.</strong> Scoring throws in a row add streak bonus points. Fin has opinions about every throw.</p>
+        <p><strong>4. Ice Challenge.</strong> Rounds of 5 tosses that get harder: <b>Round 2</b> brings heavier fish (Hefty 6 lb, Lunker 10 lb) that need more Power, <b>Round 3</b> adds ice shanties, snowbanks, and overhanging branches that block your favorite angle but always leave a way in, <b>Round 4</b> brings wolf and black bear bandits, and <b>Round 5+</b> mixes it all with wind. Beat the Round Goal to advance!</p>
+        <p><strong>5. Build a streak.</strong> Scoring throws in a row add streak bonus points. Fin has opinions about every throw.</p>
       </div>
     </section>
 
@@ -108,8 +128,10 @@
       </div>
       <p class="muted small" id="summary-note"></p>
       <ol class="throw-log summary-log" id="summary-log"></ol>
+      <div class="next-twist" id="next-twist" hidden></div>
       <div class="modal-actions">
         <button class="toss-btn" id="play-again-btn" type="button">Play Again</button>
+        <button class="toss-btn secondary" id="restart-btn" type="button" hidden>Start Round 1</button>
       </div>
     </div>
   </div>

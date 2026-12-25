@@ -27,12 +27,22 @@
     RING_INNER: 2.4,    // outer edge of inner ring (Ring 1)
     RING_MIDDLE: 4.2,   // outer edge of middle ring (Ring 2)
     RING_OUTER: 6.2,    // outer edge of outer ring (Ring 3)
-    ICE_MU: 0.42,       // kinetic friction of Fin on ice
+    ICE_MU: 0.27,       // kinetic friction of Fin on ice (v2: slicker glide, ~55% longer slides)
     STEEP_LOSS: 0.22,   // horizontal speed lost per unit of steepness on landing
     RIM_RESTITUTION_X: 0.22,
     RIM_RESTITUTION_Y: 0.32,
     WIND_ACCEL_PER_MPH: 0.55, // ft/s^2 per mph of wind
-    DT: 1 / 240
+    DT: 1 / 240,
+    // v2 fish weights. Launch speed scales with 1/sqrt(mass); heavier fish also drop a little
+    // steeper (extra "heft" gravity) and keep more momentum on the ice (lower slide friction).
+    MASS_GRAVITY: 0.16,
+    MASS_SLIDE: 0.35
+  };
+
+  const FISH = {
+    regular: { id: "regular", name: "Fin", label: "Fin · 2 lb", lb: 2, mass: 1.0, scale: 1.0 },
+    hefty: { id: "hefty", name: "Hefty Fin", label: "Hefty Fin · 6 lb", lb: 6, mass: 1.38, scale: 1.32 },
+    lunker: { id: "lunker", name: "Lunker Fin", label: "Lunker Fin · 10 lb", lb: 10, mass: 1.75, scale: 1.58 }
   };
 
   const POINTS = { basket: 100, inner: 60, middle: 35, outer: 15, miss: 0 };
@@ -45,9 +55,15 @@
   function createThrow(opts) {
     const angle = Math.max(CFG.ANGLE_MIN, Math.min(CFG.ANGLE_MAX, opts.angle));
     const power = Math.max(CFG.POWER_MIN, Math.min(CFG.POWER_MAX, opts.power));
-    const v = speedForPower(power);
+    const mass = opts.mass || 1;
+    const v = speedForPower(power) / Math.sqrt(mass);
     const a = angle * Math.PI / 180;
     return {
+      mass,
+      g: CFG.G * (1 + CFG.MASS_GRAVITY * (mass - 1)),
+      mu: CFG.ICE_MU / (1 + CFG.MASS_SLIDE * (mass - 1)),
+      obstacles: opts.obstacles || [],
+      obstacleHits: 0,
       angle, power,
       targetX: opts.targetX,
       windMph: opts.windMph || 0, // + blows toward the target, - blows back toward Mike
@@ -98,12 +114,57 @@
     return false;
   }
 
+  // Obstacle boxes: { kind: "low"|"high", x0, x1, y0, y1 }. Expanded by Fin's half-size.
+  function hitObstacle(s, px, py) {
+    if (!s.obstacles.length || s.obstacleHits >= 2) return;
+    const hx = CFG.FIN_HALF_LEN * 0.7, hy = CFG.FIN_HALF_H + 0.15;
+    for (const o of s.obstacles) {
+      const x0 = o.x0 - hx, x1 = o.x1 + hx, y0 = o.y0 - hy, y1 = o.y1 + hy;
+      if (s.x < x0 || s.x > x1 || s.y < y0 || s.y > y1) continue;
+      // Was the previous point outside? Find which face we entered through.
+      const insidePrev = px >= x0 && px <= x1 && py >= y0 && py <= y1;
+      s.obstacleHits++;
+      let face;
+      if (!insidePrev) {
+        const dxL = Math.abs(px - x0), dxR = Math.abs(px - x1), dyB = Math.abs(py - y0), dyT = Math.abs(py - y1);
+        const m = Math.min(dxL, dxR, dyB, dyT);
+        face = m === dyB ? "bottom" : m === dyT ? "top" : m === dxL ? "left" : "right";
+      } else face = s.vy < 0 ? "top" : "bottom";
+      if (face === "top" && s.vy <= 0) {
+        // Lands on top of a shanty / snowbank: bonk, small hop, then slide off the near side.
+        s.y = y1 + 0.01; s.x = Math.max(x0, Math.min(x1, s.x));
+        s.vy = Math.abs(s.vy) * 0.25;
+        s.vx = s.vx * 0.35;
+        if (s.vy < 1.2) { // settle: roll off toward Mike's side and drop to the ice
+          s.events.push({ type: "obstacle", kind: o.kind, x: s.x, y: s.y, face });
+          s.x = x0 - 0.05; s.vx = -Math.max(1.5, Math.abs(s.vx)); s.vy = 0.5;
+          return;
+        }
+      } else if (face === "bottom") {
+        // Bonks the underside of a branch / awning and drops.
+        s.y = y0 - 0.01;
+        s.vy = -Math.abs(s.vy) * 0.3 - 1;
+        s.vx = s.vx * 0.55;
+      } else if (face === "left") {
+        s.x = x0 - 0.01;
+        s.vx = -Math.abs(s.vx) * 0.3;
+        s.vy = Math.min(s.vy, 0) * 0.5;
+      } else {
+        s.x = x1 + 0.01;
+        s.vx = Math.abs(s.vx) * 0.25;
+      }
+      s.events.push({ type: "obstacle", kind: o.kind, x: s.x, y: s.y, face });
+      return;
+    }
+  }
+
   function stepFlight(s, dt) {
     const px = s.x, py = s.y;
     s.vx += s.windMph * CFG.WIND_ACCEL_PER_MPH * dt;
-    s.vy -= CFG.G * dt;
+    s.vy -= s.g * dt;
     s.x += s.vx * dt;
     s.y += s.vy * dt;
+    hitObstacle(s, px, py);
     rimCheck(s, px, py);
     if (s.phase === "basket") return;
     const groundY = CFG.FIN_HALF_H;
@@ -127,7 +188,14 @@
 
   function stepSlide(s, dt) {
     s.slideT += dt;
-    const dec = CFG.ICE_MU * CFG.G;
+    const dec = s.mu * CFG.G;
+    // Sliding into a low obstacle (shanty / snowbank) on the ice: bump and stop against it.
+    for (const o of s.obstacles) {
+      if (o.y0 > CFG.FIN_HALF_H + 0.3) continue;
+      const hx = CFG.FIN_HALF_LEN * 0.7;
+      if (s.vx > 0 && s.x < o.x0 - hx && s.x + s.vx * dt >= o.x0 - hx) { s.x = o.x0 - hx; s.vx = -s.vx * 0.2; s.events.push({ type: "obstacle", kind: o.kind, x: s.x, y: 0, face: "slide" }); }
+      else if (s.vx < 0 && s.x > o.x1 + hx && s.x + s.vx * dt <= o.x1 + hx) { s.x = o.x1 + hx; s.vx = -s.vx * 0.2; s.events.push({ type: "obstacle", kind: o.kind, x: s.x, y: 0, face: "slide" }); }
+    }
     const sp = Math.abs(s.vx);
     const ns = Math.max(0, sp - dec * dt);
     s.vx = Math.sign(s.vx) * ns;
@@ -186,6 +254,7 @@
       landX: s.landX,
       landAngle: s.landAngle,
       rimHits: s.rimHits,
+      obstacleHits: s.obstacleHits,
       wallBump: s.wallBump,
       slideFt: s.landX == null || inBasket ? 0 : Math.abs(s.x - s.landX)
     };
@@ -233,5 +302,5 @@
     return f + " ft " + i + " in";
   }
 
-  window.IcePhysics = { CFG, POINTS, speedForPower, createThrow, step, simulate, predictArc, classify, formatFeetInches };
+  window.IcePhysics = { CFG, FISH, POINTS, speedForPower, createThrow, step, simulate, predictArc, classify, formatFeetInches };
 })();
