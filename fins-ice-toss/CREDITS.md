@@ -4,7 +4,7 @@ Created by Flippin Fin Adventures.
 
 ## Visuals
 
-All visuals are 100% original and drawn in code with HTML5 Canvas and JavaScript by Flippin Fin Adventures, including the frozen mountain lake, Mike, Fin the Fish, the three-ring target, the basket, and the 2D Launch Pad. The only image file is `assets/preview.png`, a screenshot of the game itself.
+All visuals are 100% original and drawn in code with HTML5 Canvas and JavaScript by Flippin Fin Adventures, including the frozen mountain lake, Mike, Fin the Fish, the three-ring target, the basket, and the 2D Launch Pad. The only image file is `assets/preview.png`, an AI-generated illustration created for Flippin Fin Adventures, with the title "Fin's Ice Toss" added by us. All metadata removed.
 
 ## Sound
 

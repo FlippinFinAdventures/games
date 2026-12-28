@@ -45,7 +45,7 @@ NPS sound libraries: https://www.nps.gov/yell/learn/photosmultimedia/soundlibrar
 | `assets/plant-baneberry.jpg` (left) | [File:BANEBERRY, WESTERN (actaea rubra) (7-6-08) coon ck, mdo -1 (2643334457).jpg](https://commons.wikimedia.org/wiki/File:BANEBERRY,_WESTERN_(actaea_rubra)_(7-6-08)_coon_ck,_mdo_-1_(2643334457).jpg) | Alan Schmierer | CC0 |
 | `assets/plant-baneberry.jpg` (right) | [File:Gefleckterschierling.jpg](https://commons.wikimedia.org/wiki/File:Gefleckterschierling.jpg) | Saxo | Public Domain |
 
-`assets/preview.png` is an original composite of in-game screenshots and the hero image.
+`assets/preview.png` is an AI-generated illustration created for Flippin Fin Adventures, with the title "Track & Sign" added by us. All metadata removed.
 
 ## Code
 Original HTML, CSS, and JavaScript by Flippin Fin Adventures. No external scripts, fonts, trackers, or ads.

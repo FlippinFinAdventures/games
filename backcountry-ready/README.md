@@ -16,6 +16,7 @@ All Colorado Fall data lives in `data/colorado-fall.js` (`window.BCR_ENVIRONMENT
 
 ## Credits
 Created by **Flippin Fin Adventures**. All HTML5 Canvas visuals, custom SVG illustrations, and Web Audio sound effects are original and self-contained with zero external scripts or trackers.
+- Card art (`assets/preview.png`): AI-generated illustration created for Flippin Fin Adventures, with the title added by us. All metadata removed.
 
 ## License
 Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved. See [LICENSE](LICENSE).

@@ -24,6 +24,7 @@ Built with 100% self-contained HTML5, CSS, Canvas, inline SVG art, and procedura
 
 ## Credits
 Created by **Flippin Fin Adventures** featuring **Fin the Fish**. All SVG artwork, stream rendering, and procedural Web Audio effects are original assets.
+- Card art (`assets/preview.png`): AI-generated illustration created for Flippin Fin Adventures, with the title added by us. All metadata removed.
 
 ## License
 Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved. See [LICENSE](LICENSE).
