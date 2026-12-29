@@ -443,6 +443,8 @@
   // ---------- Throw ----------
 
   document.addEventListener("keydown", (e) => {
+    // Site links (More games / Home) keep their normal Enter/Space behavior
+    if (e.target && e.target.closest && e.target.closest("a[href]")) return;
 
     if (e.key === " " || e.key === "Enter") {
       if (e.target && e.target.tagName === "BUTTON" && e.target.id !== "next-btn") return;

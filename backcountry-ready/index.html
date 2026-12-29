@@ -7,8 +7,22 @@
   <meta name="description" content="Pack your bushcraft kit, read Colorado Fall mountain terrain, build shelter, ignite fire, purify water, administer field first aid, and signal or navigate to rescue." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b362b'/%3E%3Cpath d='M32 12L52 50H12L32 12Z' fill='%23d98a1b'/%3E%3Cpath d='M32 12L40 28L32 24L24 28L32 12Z' fill='%23f8fafc'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/ffa-backnav.css?v=nav1" />
 </head>
 <body>
+  <!-- Flippin Fin Adventures site navigation -->
+  <nav class="ffa-backnav" aria-label="Flippin Fin Adventures site">
+    <div class="ffa-backnav-inner">
+      <a class="ffa-backnav-brand" href="https://flippinfinadventures.com/" aria-label="Flippin Fin Adventures home">
+        <img src="../assets/favicon-192.png" alt="" width="22" height="22" />
+        <span class="ffa-brand-text">FlippinFin<span class="ffa-accent">Adventures</span></span>
+      </a>
+      <span class="ffa-backnav-links">
+        <a href="https://flippinfinadventures.com/games/">&larr; More games</a>
+        <a href="https://flippinfinadventures.com/">Home</a>
+      </span>
+    </div>
+  </nav>
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand-btn" data-nav="home" aria-label="Backcountry Ready Home">
@@ -339,6 +353,7 @@
   </div>
 
   <footer class="site-footer">
+      <span class="ffa-backnav-foot"><a href="https://flippinfinadventures.com/games/">&larr; More games</a><a href="https://flippinfinadventures.com/">Home</a></span>
     <span>Backcountry Ready v1 · Flippin Fin Adventures</span>
     <span>Educational bushcraft &amp; outdoor readiness trainer · Saves locally in your browser</span>
   </footer>
@@ -348,7 +363,7 @@
   <script src="js/audio.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/terrainRenderer.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/game.js?v=nav1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

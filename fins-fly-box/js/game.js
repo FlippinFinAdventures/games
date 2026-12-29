@@ -536,6 +536,8 @@
 
     // Keyboard controls
     window.addEventListener("keydown", (ev) => {
+      // Site links (More games / Home) keep their normal Enter/Space behavior
+      if (ev.target && ev.target.closest && ev.target.closest("a[href]")) return;
       if (ev.key === "h" || ev.key === "H") {
         $("btnToggleHints").click();
         return;

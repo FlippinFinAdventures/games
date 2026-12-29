@@ -301,7 +301,7 @@
     var p = ST.d.prefs;
     function tg(a, l, v) { return '<button class="toggle" data-act="' + a + '"><span>' + l + "</span><span>" + v + "</span></button>"; }
     openSheet(shead("Menu") + tg("glossary", "📖 Glossary of terms", "›") + tg("quick", "🧭 Quick field question", "›") + tg("sound", "🔊 Sound effects", p.muted ? "Off" : "On") + tg("amb", "🏞️ Stream ambience", p.ambience ? "On" : "Off") + tg("mirror", "⇋ Mirror for left-handed", p.mirror ? "On" : "Off") +
-      tg("golog", "📈 Progress & reset", "›") + '<p class="muted small">Knot Bench is an educational game. Get proper hands-on training before trusting your life to any knot for climbing, rescue or other life-safety use. © 2026 Flippin Fin Adventures</p>');
+      tg("golog", "📈 Progress & reset", "›") + '<a class="toggle ffa-menu-link" href="https://flippinfinadventures.com/games/">🎮 More games</a><a class="toggle ffa-menu-link" href="https://flippinfinadventures.com/">🏠 Flippin Fin Adventures Home</a>' + '<p class="muted small">Knot Bench is an educational game. Get proper hands-on training before trusting your life to any knot for climbing, rescue or other life-safety use. © 2026 Flippin Fin Adventures</p>');
   }
   var A = {
     close: closeSheet,

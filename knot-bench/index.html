@@ -9,8 +9,22 @@
   <meta name="theme-color" content="#12231c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b362b'/%3E%3Cpath d='M12 50C30 40 50 34 46 20C42 8 24 8 20 20C16 34 36 40 52 50' fill='none' stroke='%23e8a23a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/ffa-backnav.css?v=nav1" />
 </head>
 <body>
+  <!-- Flippin Fin Adventures site navigation -->
+  <nav class="ffa-backnav" aria-label="Flippin Fin Adventures site">
+    <div class="ffa-backnav-inner">
+      <a class="ffa-backnav-brand" href="https://flippinfinadventures.com/" aria-label="Flippin Fin Adventures home">
+        <img src="../assets/favicon-192.png" alt="" width="22" height="22" />
+        <span class="ffa-brand-text">FlippinFin<span class="ffa-accent">Adventures</span></span>
+      </a>
+      <span class="ffa-backnav-links">
+        <a href="https://flippinfinadventures.com/games/">&larr; More games</a>
+        <a href="https://flippinfinadventures.com/">Home</a>
+      </span>
+    </div>
+  </nav>
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand-btn" data-go="home" aria-label="Knot Bench home">
@@ -39,7 +53,7 @@
   <script src="data/knots.js?v=1.1"></script>
   <script src="js/storage.js?v=1.1"></script>
   <script src="js/audio.js?v=1.1"></script>
-  <script src="js/game.js?v=1.1"></script>
+  <script src="js/game.js?v=1.1-nav1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1500,6 +1500,7 @@
     // Keyboard shortcut: Space or P toggles pause in Live Camp (when no modal is open)
     window.addEventListener("keydown", function (ev) {
       if (activeView !== "camp" || !run || run.ended) return;
+      if (ev.target && ev.target.closest && ev.target.closest("a[href], button, input, select, textarea")) return;
       if (!$("modal-backdrop").classList.contains("hidden")) return;
       if (ev.code === "Space" || ev.key === "p" || ev.key === "P") {
         ev.preventDefault();
