@@ -4,7 +4,7 @@ Tie the right knot at camp, on the dock and out fishing, one clear step at a tim
 
 **Play:** https://flippinfinadventures.com/games/knot-bench/
 
-**Status:** v1.1, live (updated December 2026: redrawn diagrams and a step-by-step accuracy review of all 13 knots).
+**Status:** v1.1, unlisted while the step diagrams are redone with real rope photos.
 
 ![Knot Bench](assets/preview.png)
 
