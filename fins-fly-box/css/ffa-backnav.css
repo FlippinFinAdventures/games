@@ -69,7 +69,10 @@
 body { padding-top: calc(38px + env(safe-area-inset-top, 0px)) !important; }
 
 /* Keep each app's own sticky top bar pinned just below the site bar */
-/* This game's top bar cannot stick (overflow-x: hidden on html/body), so leave it in normal flow. */
+/* overflow-x: clip (instead of the game's hidden) still prevents sideways scroll but lets the
+   sticky top bar work, so pin it just below the site bar on every screen size. */
+html, body { overflow-x: clip; }
+.topbar { top: calc(38px + env(safe-area-inset-top, 0px)) !important; }
 .site-header { top: calc(38px + env(safe-area-inset-top, 0px)) !important; }
 
 /* Footer / menu copies of the site links */
