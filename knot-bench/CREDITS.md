@@ -32,6 +32,27 @@ These were used only to check knot structure, uses and terminology. No text or i
 - Prusik: https://www.animatedknots.com/prusik-knot
 - Improved Clinch: https://www.animatedknots.com/improved-clinch-knot
 
+### Second references (v1.1 accuracy review)
+- https://www.101knots.com/truckers-hitch.html
+- https://www.101knots.com/taut-line-hitch.html
+- https://www.101knots.com/two-half-hitches.html
+- https://www.101knots.com/round-turn-and-two-half-hitches.html
+- https://www.101knots.com/cleat-hitch.html
+- https://www.101knots.com/improved-clinch-knot.html
+- https://www.theknotsmanual.com/knots/prusik-knot/
+- https://en.scoutwiki.org/Square_knot
+- https://en.wikipedia.org/wiki/Two_half-hitches
+- https://en.wikipedia.org/wiki/Round_turn_and_two_half-hitches
+- https://en.wikipedia.org/wiki/Trucker%27s_hitch
+- https://en.wikipedia.org/wiki/Prusik
+- https://en.wikipedia.org/wiki/Reef_knot
+- https://en.wikipedia.org/wiki/Bowline
+- https://en.wikipedia.org/wiki/Clove_hitch
+- https://en.wikipedia.org/wiki/Figure-eight_knot
+- https://en.wikipedia.org/wiki/Figure-eight_loop
+- https://en.wikipedia.org/wiki/Sheet_bend
+- https://en.wikipedia.org/wiki/Improved_clinch_knot
+
 ### Terminology and seamanship
 - https://www.boatus.com/expert-advice/expert-advice-archive/2013/february/the-common-and-controversial-cleat-hitch
 - https://48north.com/instructional/seamanship-and-navigation/the-ins-and-outs-of-using-your-horn-cleats/

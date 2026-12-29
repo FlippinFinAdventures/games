@@ -4,7 +4,7 @@ Tie the right knot at camp, on the dock and out fishing, one clear step at a tim
 
 **Play:** https://flippinfinadventures.com/games/knot-bench/
 
-**Status:** v1, live.
+**Status:** v1.1, live (updated December 2026: redrawn diagrams and a step-by-step accuracy review of all 13 knots).
 
 ![Knot Bench](assets/preview.png)
 
@@ -33,7 +33,7 @@ Tie the right knot at camp, on the dock and out fishing, one clear step at a tim
 - **Prusik** (friction hitch): A thinner cord loop that slides on a rope when slack and grips when loaded.
 - **Improved Clinch** (hitch, fishing bonus): Fin's favorite: the classic knot for tying fishing line to a hook, lure or swivel.
 
-The diagrams show knots opened up so every crossing is visible. The trucker's hitch uses the quick slip-knot loop. The taut-line hitch is the classic Scouting form.
+The diagrams show knots opened up so every crossing is visible. The Two Half Hitches and Round Turn & Two Half Hitches share the same pair of half hitches, both turning the same way. The trucker's hitch uses a slipped overhand loop (slip knot) and is locked with two half hitches around the line below the loop. The taut-line hitch is the classic Scouting form (Ashley #1856): two turns inside the loop and one half hitch outside. The prusik uses a closed loop of cord, shown in amber.
 
 ## Safety
 For learning and practice. Climbing, rescue and other life-safety knots need hands-on training.

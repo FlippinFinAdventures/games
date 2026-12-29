@@ -1,4 +1,4 @@
-/* Knot Bench — vector rope renderer with true over/under crossings
+/* Knot Bench v1.1 — vector rope renderer with true over/under crossings
  * Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved.
  */
 (function () {

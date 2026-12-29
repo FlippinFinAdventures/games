@@ -1,4 +1,4 @@
-/* Knot Bench — Game flow
+/* Knot Bench v1.1 — Game flow
  * Copyright (c) 2026 Flippin Fin Adventures. All Rights Reserved.
  */
 (function () {
