@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Knot Bench — Outdoor &amp; Small-Boat Knot Trainer | Flippin Fin Adventures</title>
+  <meta name="description" content="Learn 13 essential knots for camp, dock and fishing with clear step-by-step rope diagrams, rope lingo and field challenges." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#12231c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b362b'/%3E%3Cpath d='M12 50C30 40 50 34 46 20C42 8 24 8 20 20C16 34 36 40 52 50' fill='none' stroke='%23e8a23a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" data-go="home" aria-label="Knot Bench home">
+        <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 26C15 20 26 17 23 10C21 4 12 4 10 10C8 17 18 20 27 26" fill="none" stroke="#f2c55c" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+        <span class="brand-text"><strong>Knot Bench</strong><small>Camp · Dock · Fishing</small></span>
+      </button>
+      <button id="hud-skill" class="skill-hud" data-go="log" aria-label="Skill Level, open progress">
+        <span class="skill-hud-top"><span class="skill-hud-label">Skill Level</span><strong id="hud-tier" class="tier tier-low">Low</strong><span id="hud-pct" class="skill-pct">0%</span></span>
+        <span class="skill-bar" aria-hidden="true"><span id="hud-fill" class="skill-fill"></span></span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-pill" data-go="pick:learn">Learn</button>
+        <button class="nav-pill" data-go="lingo">Rope Lingo</button>
+        <button class="nav-pill" data-go="pick:order">Step Order</button>
+        <button class="nav-pill" data-go="name">Name That Knot</button>
+        <button class="nav-pill" data-go="field">Pick the Knot</button>
+      </nav>
+      <button id="btn-menu" class="icon-btn" aria-label="Menu" aria-haspopup="dialog">☰</button>
+    </div>
+  </header>
+  <main id="app" class="app"></main>
+  <div id="overlay" class="overlay" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/rope.js"></script>
+  <script src="data/geometry.js"></script>
+  <script src="data/knots.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
