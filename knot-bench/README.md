@@ -4,7 +4,7 @@ Tie the right knot at camp, on the dock and out fishing, one clear step at a tim
 
 **Play:** https://flippinfinadventures.com/games/knot-bench/
 
-**Status:** v1, unlisted for play-testing.
+**Status:** v1, live.
 
 ![Knot Bench](assets/preview.png)
 
